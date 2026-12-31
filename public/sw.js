@@ -1,23 +1,39 @@
-const CACHE_NAME = 'rhd-shell-v1';
-const RUNTIME_CACHE = 'rhd-runtime-v1';
+const SHELL_CACHE = 'rhd-shell-v2';
+const IMAGE_CACHE = 'rhd-images-v2';
+const RUNTIME_CACHE = 'rhd-runtime-v2';
 
-const PRECACHE_URLS = [
+const VALID_CACHES = [SHELL_CACHE, IMAGE_CACHE, RUNTIME_CACHE];
+
+const PRECACHE_SHELL = [
   '/',
   '/offline.html',
   '/favicon.svg',
   '/manifest.webmanifest',
-  '/icons/icon-192.png',
-  '/icons/icon-512.png',
-  '/images/hero-concept.png',
-  '/images/story-concept.png',
-  '/images/sketch-bg.png',
+];
+
+const PRECACHE_CRITICAL_IMAGES = [
+  '/portfolio/hd-150.jpg',
+  '/portfolio/3.jpg',
+  '/portfolio/hd-160.jpg',
+  '/portfolio/hd-13.jpg',
+  '/portfolio/18.jpg',
+  '/portfolio/9.jpg',
+  '/portfolio/12.jpg',
+  '/portfolio/hd-64.jpg',
+  '/portfolio/60.jpg',
+  '/portfolio/apartment.jpg',
 ];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) =>
-      cache.addAll(PRECACHE_URLS).catch(() => Promise.resolve())
-    )
+    Promise.all([
+      caches.open(SHELL_CACHE).then((cache) =>
+        Promise.allSettled(PRECACHE_SHELL.map((url) => cache.add(url)))
+      ),
+      caches.open(IMAGE_CACHE).then((cache) =>
+        Promise.allSettled(PRECACHE_CRITICAL_IMAGES.map((url) => cache.add(url)))
+      ),
+    ])
   );
   self.skipWaiting();
 });
@@ -27,7 +43,7 @@ self.addEventListener('activate', (event) => {
     caches.keys().then((keys) =>
       Promise.all(
         keys
-          .filter((key) => key !== CACHE_NAME && key !== RUNTIME_CACHE)
+          .filter((key) => !VALID_CACHES.includes(key))
           .map((key) => caches.delete(key))
       )
     )
@@ -47,8 +63,10 @@ self.addEventListener('fetch', (event) => {
     event.respondWith(
       fetchWithTimeout(request, 6000)
         .then((response) => {
-          const clone = response.clone();
-          caches.open(RUNTIME_CACHE).then((cache) => cache.put(request, clone));
+          if (response && response.ok) {
+            const clone = response.clone();
+            caches.open(RUNTIME_CACHE).then((cache) => cache.put(request, clone));
+          }
           return response;
         })
         .catch(async () => {
@@ -62,9 +80,26 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Static assets: stale-while-revalidate
+  // Portfolio & 360° images: cache-first for instant 0ms loads on repeat views
+  if (url.pathname.startsWith('/portfolio/') || request.destination === 'image') {
+    event.respondWith(
+      caches.open(IMAGE_CACHE).then((cache) =>
+        cache.match(request).then((cached) => {
+          if (cached) return cached;
+          return fetch(request).then((response) => {
+            if (response && response.ok) {
+              cache.put(request, response.clone());
+            }
+            return response;
+          });
+        })
+      )
+    );
+    return;
+  }
+
+  // Static code & font assets: stale-while-revalidate
   if (
-    request.destination === 'image' ||
     request.destination === 'style' ||
     request.destination === 'script' ||
     request.destination === 'font' ||

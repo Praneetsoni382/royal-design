@@ -19,7 +19,19 @@ export default defineConfig(async ({ mode }) => {
 
   return {
     plugins,
-    server: { host: true, allowedHosts: true as const },
+    server: { host: '0.0.0.0', port: 3000, allowedHosts: true as const },
+    build: {
+      assetsInlineLimit: 4096,
+      rollupOptions: {
+        output: {
+          manualChunks: {
+            'react-vendor': ['react', 'react-dom', 'react-router-dom'],
+            'motion-vendor': ['framer-motion'],
+            'icons-vendor': ['lucide-react'],
+          },
+        },
+      },
+    },
     envPrefix: ['VITE_', 'NEXT_PUBLIC_'],
     define: processEnvDefines,
   };

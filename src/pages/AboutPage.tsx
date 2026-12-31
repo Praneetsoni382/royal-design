@@ -57,9 +57,10 @@ export const AboutPage: React.FC = () => {
           <Reveal delay={0.1} className="lg:col-span-6">
             <div className="rounded-2xl overflow-hidden border border-[#C9A25E]/45 shadow-xl relative">
               <img
-                src="/images/story-concept.png"
+                src="/portfolio/hd-82.jpg"
                 alt="Conceptual warm ivory architectural living space mood image"
-                loading="lazy"
+                loading="eager"
+                decoding="async"
                 className="w-full aspect-[4/3] object-cover"
               />
               <span className="absolute bottom-3 left-3 right-3 text-center text-[10.5px] bg-[#160306]/80 text-[#EBD09B] px-3 py-1 rounded-full">

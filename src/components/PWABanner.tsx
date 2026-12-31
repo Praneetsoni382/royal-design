@@ -51,9 +51,9 @@ export const PWABanner: React.FC<PWABannerProps> = ({
           >
             <div className="flex items-start gap-3">
               <img
-                src="/icons/icon-192.png"
+                src="/favicon.svg"
                 alt=""
-                className="w-11 h-11 rounded-xl border border-[#DFB977]/40 shrink-0"
+                className="w-11 h-11 rounded-xl border border-[#DFB977]/40 shrink-0 p-1.5 bg-[#1B0408]"
               />
               <div className="flex-1 min-w-0">
                 <p className="font-display text-base text-[#EBD09B] leading-tight">

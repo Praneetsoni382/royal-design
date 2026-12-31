@@ -46,14 +46,23 @@ export const Navbar: React.FC<NavbarProps> = ({ canInstall, onInstallClick }) =>
 
   return (
     <header
-      className={`sticky top-0 z-50 transition-all duration-300 ${
+      className={`sticky top-0 z-50 transition-all duration-500 backdrop-blur-xl ${
         scrolled
-          ? 'bg-[#1D0408]/95 backdrop-blur-md border-b border-[#DFB977]/25 shadow-[0_8px_28px_rgba(0,0,0,0.45)]'
-          : 'bg-[#22050A]/85 backdrop-blur-sm border-b border-[#DFB977]/12'
+          ? 'nav-immersive-scrolled shadow-[0_12px_36px_rgba(0,0,0,0.58)]'
+          : 'nav-immersive shadow-[0_8px_28px_rgba(0,0,0,0.38)]'
       }`}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-[72px] flex items-center justify-between gap-4">
-        <Link to="/" aria-label="Royal House Design Home" className="focus:outline-none focus-visible:ring-2 focus-visible:ring-[#DFB977] rounded-lg">
+      {/* Top animated gold horizon rail */}
+      <div className="nav-gold-rail" aria-hidden="true" />
+      {/* Continuous ambient golden sheen sweep across header */}
+      <div className="nav-ambient-sweep" aria-hidden="true" />
+
+      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-[74px] flex items-center justify-between gap-4">
+        <Link
+          to="/"
+          aria-label="Royal House Design Home"
+          className="nav-logo-glow group focus:outline-none focus-visible:ring-2 focus-visible:ring-[#DFB977] rounded-lg transition-transform duration-300 hover:scale-[1.03]"
+        >
           <BrandLogo />
         </Link>
 
@@ -65,8 +74,10 @@ export const Navbar: React.FC<NavbarProps> = ({ canInstall, onInstallClick }) =>
               to={item.to}
               end={item.to === '/'}
               className={({ isActive }) =>
-                `relative px-3 py-2 text-[13.5px] font-medium tracking-wide transition-colors rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-[#DFB977] ${
-                  isActive ? 'text-[#EBD09B]' : 'text-[#F4E9D8]/82 hover:text-[#EBD09B]'
+                `nav-link-fx px-3 py-2 text-[13.5px] font-medium tracking-wide transition-all duration-300 rounded-md whitespace-nowrap shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#DFB977] ${
+                  isActive
+                    ? 'text-[#F5E2BC] drop-shadow-[0_0_8px_rgba(223,185,119,0.45)]'
+                    : 'text-[#F4E9D8]/85 hover:text-[#F5E2BC] hover:-translate-y-[1px]'
                 }`
               }
             >
@@ -76,8 +87,8 @@ export const Navbar: React.FC<NavbarProps> = ({ canInstall, onInstallClick }) =>
                   {isActive && (
                     <motion.span
                       layoutId="navActiveUnderline"
-                      className="absolute left-3 right-3 -bottom-0.5 h-[1.5px] bg-gradient-to-r from-transparent via-[#DFB977] to-transparent"
-                      transition={{ duration: 0.28 }}
+                      className="absolute left-2.5 right-2.5 bottom-0.5 h-[2px] rounded-full bg-gradient-to-r from-transparent via-[#F5E2BC] to-transparent shadow-[0_0_10px_rgba(223,185,119,0.75)]"
+                      transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
                     />
                   )}
                 </>
@@ -86,12 +97,12 @@ export const Navbar: React.FC<NavbarProps> = ({ canInstall, onInstallClick }) =>
           ))}
         </nav>
 
-        <div className="flex items-center gap-2.5">
+        <div className="flex items-center gap-2.5 shrink-0">
           {canInstall && (
             <button
               type="button"
               onClick={onInstallClick}
-              className="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-full border border-[#DFB977]/45 text-[#EBD09B] text-xs font-medium hover:bg-[#DFB977]/12 transition-colors cursor-pointer"
+              className="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-full border border-[#DFB977]/45 text-[#EBD09B] text-xs font-medium hover:bg-[#DFB977]/15 hover:border-[#F5E2BC]/75 transition-all duration-300 whitespace-nowrap cursor-pointer"
               aria-label="Install Royal House Design App"
             >
               <Download className="w-3.5 h-3.5" />
@@ -101,16 +112,16 @@ export const Navbar: React.FC<NavbarProps> = ({ canInstall, onInstallClick }) =>
 
           <Link
             to="/contact"
-            className="hidden sm:inline-flex items-center gap-1.5 px-4 sm:px-5 py-2.5 rounded-full text-[13px] font-semibold gold-pill-btn whitespace-nowrap"
+            className="cta-shine group hidden sm:inline-flex items-center gap-1.5 px-4 sm:px-5 py-2.5 rounded-full text-[13px] font-semibold gold-pill-btn whitespace-nowrap"
           >
             <span>Let&apos;s Talk</span>
-            <ArrowRight className="w-3.5 h-3.5" />
+            <ArrowRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-1" />
           </Link>
 
           <button
             type="button"
             onClick={() => setMenuOpen((prev) => !prev)}
-            className="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-full border border-[#DFB977]/35 text-[#EBD09B] hover:bg-[#DFB977]/10 transition-colors cursor-pointer"
+            className="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-full border border-[#DFB977]/40 text-[#EBD09B] hover:bg-[#DFB977]/15 hover:border-[#F5E2BC]/70 transition-all duration-300 cursor-pointer"
             aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={menuOpen}
           >
@@ -118,6 +129,9 @@ export const Navbar: React.FC<NavbarProps> = ({ canInstall, onInstallClick }) =>
           </button>
         </div>
       </div>
+
+      {/* Bottom counter-flowing gold hairline rail */}
+      <div className="nav-gold-rail-thin" aria-hidden="true" />
 
       {/* Mobile / Tablet Drawer Menu */}
       <AnimatePresence>
