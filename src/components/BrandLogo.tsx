@@ -19,57 +19,45 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
   return (
     <span className={`inline-flex items-center gap-2.5 select-none ${className}`}>
       <svg
-        width={compact ? 32 : 38}
-        height={compact ? 32 : 38}
+        width={compact ? 34 : 42}
+        height={compact ? 34 : 42}
         viewBox="0 0 120 120"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
         aria-hidden="true"
         className="shrink-0"
       >
-        <polygon points="60,12 68,20 60,28 52,20" fill={primaryColor} />
+        <polygon points="60,14 68,22 60,30 52,22" fill={primaryColor} />
         <path
-          d="M16 94 L60 24 L104 94"
+          d="M16 95 L60 23 L104 95 Z"
           stroke={primaryColor}
           strokeWidth="7.5"
-          strokeLinecap="round"
-          strokeLinejoin="round"
+          strokeLinejoin="miter"
         />
         <path
-          d="M36 94 L60 54 L84 94"
+          d="M37 95 L60 55 L83 95"
           stroke={secondaryColor}
-          strokeWidth="4.5"
-          strokeLinecap="round"
-          strokeLinejoin="round"
+          strokeWidth="4.8"
+          strokeLinejoin="miter"
         />
         <line
           x1="60"
-          y1="69"
+          y1="56"
           x2="60"
-          y2="94"
+          y2="95"
           stroke={primaryColor}
-          strokeWidth="4.5"
-          strokeLinecap="round"
-        />
-        <line
-          x1="12"
-          y1="98"
-          x2="108"
-          y2="98"
-          stroke={primaryColor}
-          strokeWidth="3.5"
-          strokeLinecap="round"
+          strokeWidth="4.8"
         />
       </svg>
       <span className="flex flex-col leading-none">
         <span
-          className={`font-display text-[17px] sm:text-[19px] font-bold tracking-[0.11em] uppercase whitespace-nowrap ${titleClass}`}
+          className={`font-display text-[17.5px] sm:text-[19.5px] font-extrabold tracking-[0.09em] uppercase whitespace-nowrap ${titleClass}`}
         >
           Royal House
         </span>
         {!compact && (
           <span
-            className={`text-[11px] sm:text-[12px] font-semibold tracking-[0.26em] uppercase mt-0.5 whitespace-nowrap ${subClass}`}
+            className={`text-[11px] sm:text-[12px] font-semibold tracking-[0.28em] uppercase mt-1 whitespace-nowrap ${subClass}`}
           >
             Design
           </span>

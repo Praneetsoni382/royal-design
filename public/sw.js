@@ -1,6 +1,6 @@
-const SHELL_CACHE = 'rhd-shell-v2';
-const IMAGE_CACHE = 'rhd-images-v2';
-const RUNTIME_CACHE = 'rhd-runtime-v2';
+const SHELL_CACHE = 'rhd-shell-v3';
+const IMAGE_CACHE = 'rhd-images-v3';
+const RUNTIME_CACHE = 'rhd-runtime-v3';
 
 const VALID_CACHES = [SHELL_CACHE, IMAGE_CACHE, RUNTIME_CACHE];
 
@@ -8,6 +8,14 @@ const PRECACHE_SHELL = [
   '/',
   '/offline.html',
   '/favicon.svg',
+  '/favicon.ico',
+  '/favicon-32x32.png',
+  '/favicon-16x16.png',
+  '/apple-touch-icon.png',
+  '/pwa-192x192.png',
+  '/pwa-512x512.png',
+  '/pwa-maskable-512x512.png',
+  '/og-image.png',
   '/manifest.webmanifest',
 ];
 

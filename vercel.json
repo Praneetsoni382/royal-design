@@ -62,7 +62,7 @@
   ],
   "rewrites": [
     {
-      "source": "/((?!portfolio/|assets/|sw\\.js$|manifest\\.webmanifest$|offline\\.html$|favicon\\.svg$|vite\\.svg$).*)",
+      "source": "/((?!portfolio/|assets/|sw\\.js$|manifest\\.webmanifest$|offline\\.html$|favicon\\.svg$|favicon\\.ico$|favicon-16x16\\.png$|favicon-32x32\\.png$|apple-touch-icon\\.png$|pwa-192x192\\.png$|pwa-512x512\\.png$|pwa-maskable-512x512\\.png$|og-image\\.png$|vite\\.svg$).*)",
       "destination": "/index.html"
     }
   ]
