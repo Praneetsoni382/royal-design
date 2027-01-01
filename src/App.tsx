@@ -41,7 +41,7 @@ function AppShell() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#1B0408] text-[#F4E9D8] overflow-x-hidden">
+    <div className="min-h-screen flex flex-col bg-white text-[#263746] overflow-x-hidden">
       <ScrollToTopOnRoute />
       <PWABanner
         isOnline={pwa.isOnline}
@@ -63,7 +63,7 @@ function AppShell() {
           <Route path="/projects" element={<Showroom key="c" domain="catalog" />} />
           <Route path="/elevations" element={<Showroom key="e" domain="elevation" />} />
           <Route path="/floor-plans" element={<Showroom key="f" domain="floor" />} />
-          <Route path="/preview-360" element={<div className="pt-16"><House360 /></div>} />
+          <Route path="/preview-360" element={<div className="py-8 bg-[#EFFBF9] min-h-[80vh]"><House360 /></div>} />
           <Route path="/contact" element={<ContactPage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Routes>

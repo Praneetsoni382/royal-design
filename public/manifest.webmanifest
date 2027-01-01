@@ -1,13 +1,13 @@
 {
   "name": "Royal House Design",
   "short_name": "Royal House",
-  "description": "Luxury architectural, residential, elevation, floor planning, and interior design studio digital showroom.",
+  "description": "Modern architectural, residential, elevation, floor planning, and interior design studio digital showroom.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
   "orientation": "portrait-primary",
-  "background_color": "#1B0408",
-  "theme_color": "#2E080F",
+  "background_color": "#FFFFFF",
+  "theme_color": "#079B91",
   "lang": "en",
   "categories": ["lifestyle", "design", "architecture"],
   "icons": [

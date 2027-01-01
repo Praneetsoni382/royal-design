@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, ChevronLeft, ChevronRight, X } from 'lucide-react';
 import { PORTFOLIO } from '../config/portfolio';
 import { preloadBatch, preloadImage } from '../lib/imagePreloader';
 
@@ -29,15 +29,17 @@ export function Showroom({
   const names = Object.keys(PORTFOLIO[d]);
   const c = names.includes(cat) ? cat : names[0];
   const list = PORTFOLIO[d][c];
+
   useEffect(() => { setOwn(domain); }, [domain]);
   useEffect(() => { setLimit(9); setOpen(null); }, [d, c]);
-  useEffect(() => { if (open === null) dlg.current?.close(); else if (!dlg.current?.open) dlg.current?.showModal(); }, [open]);
-  // Preload visible batch + next "Show more" page so clicking feels instantaneous
+  useEffect(() => {
+    if (open === null) dlg.current?.close();
+    else if (!dlg.current?.open) dlg.current?.showModal();
+  }, [open]);
   useEffect(() => {
     const nextUrls = list.slice(0, limit + 12).map((n) => img(n));
     void preloadBatch(nextUrls, 4);
   }, [list, limit]);
-  // Preload previous/next images when viewing in lightbox
   useEffect(() => {
     if (open === null || list.length === 0) return;
     const prev = list[(open - 1 + list.length) % list.length];
@@ -47,21 +49,38 @@ export function Showroom({
       if (n !== undefined) void preloadImage(img(n)).catch(() => {});
     });
   }, [open, list]);
+
   const move = (s: number) => setOpen((i) => ((i ?? 0) + s + list.length) % list.length);
-  const tab = (on: boolean) => `rounded-full px-4 py-2 text-sm border transition-colors ${on ? 'bg-[#2E080F] text-[#FBF6EE] border-[#2E080F]' : 'border-[#2E080F]/25 hover:border-[#2E080F]/60'}`;
+  const tab = (on: boolean) =>
+    `rounded-lg px-4 py-2 text-sm font-semibold border transition-all duration-200 cursor-pointer ${
+      on
+        ? 'bg-[#079B91] text-white border-[#079B91] shadow-[0_6px_16px_rgba(7,155,145,0.24)]'
+        : 'bg-white text-[#263746] border-[#E5ECEF] hover:border-[#079B91]/50 hover:text-[#079B91]'
+    }`;
 
   return (
-    <section id="showroom" className="bg-[#FBF6EE] text-[#2A070D] py-16 px-4">
+    <section
+      id="showroom"
+      className="bg-[#EFFBF9] text-[#263746] py-16 sm:py-20 px-4 sm:px-6 lg:px-8 border-y border-[#E5ECEF]"
+    >
       <div className="max-w-7xl mx-auto">
-        <div className="flex flex-wrap items-end justify-between gap-4 mb-6">
-          <h2 className="font-display text-4xl sm:text-5xl">Explore our work</h2>
+        <div className="flex flex-wrap items-end justify-between gap-4 mb-8">
+          <div>
+            <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#079B91] mb-2">
+              Project Gallery
+            </p>
+            <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-[#263746]">
+              Explore our work
+            </h2>
+          </div>
+
           {showDirectLinks && (
             <div className="flex flex-wrap items-center gap-2">
               {DOMAINS.map((x) => (
                 <Link
                   key={`view-${x.key}`}
                   to={x.to}
-                  className="group inline-flex items-center gap-1.5 rounded-full border border-[#2E080F]/25 bg-white/70 px-3.5 py-1.5 text-xs font-semibold text-[#2E080F] hover:bg-[#2E080F] hover:text-[#FBF6EE] hover:border-[#2E080F] transition-colors whitespace-nowrap"
+                  className="group inline-flex items-center gap-1.5 rounded-lg border border-[#079B91]/25 bg-white px-3.5 py-2 text-xs font-semibold text-[#079B91] hover:bg-[#079B91] hover:text-white hover:border-[#079B91] transition-colors whitespace-nowrap shadow-sm"
                 >
                   <span>View {x.title}</span>
                   <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
@@ -70,19 +89,21 @@ export function Showroom({
             </div>
           )}
         </div>
-        <div className="flex flex-wrap items-center gap-2.5 mb-4">
+
+        {/* Domain Selector Row with Direct View Arrows */}
+        <div className="flex flex-wrap items-center gap-2.5 mb-5">
           {DOMAINS.map((x) => (
             <div
               key={x.key}
-              className={`inline-flex items-center rounded-full border transition-colors ${
+              className={`inline-flex items-center rounded-xl border transition-all duration-200 shadow-sm ${
                 x.key === d
-                  ? 'bg-[#2E080F] text-[#FBF6EE] border-[#2E080F]'
-                  : 'border-[#2E080F]/25 bg-transparent hover:border-[#2E080F]/55'
+                  ? 'bg-[#079B91] text-white border-[#079B91] shadow-[0_8px_20px_rgba(7,155,145,0.24)]'
+                  : 'bg-white text-[#263746] border-[#E5ECEF] hover:border-[#079B91]/45'
               }`}
             >
               <button
                 aria-pressed={x.key === d}
-                className="px-4 py-2 text-sm font-semibold whitespace-nowrap cursor-pointer"
+                className="px-4 py-2.5 text-sm font-semibold whitespace-nowrap cursor-pointer"
                 onClick={() => (onDomain ?? setOwn)(x.key)}
               >
                 {x.title}
@@ -91,10 +112,10 @@ export function Showroom({
                 to={x.to}
                 aria-label={`Open ${x.title} page`}
                 title={`View ${x.title}`}
-                className={`group pr-3 pl-2 py-2 border-l transition-colors ${
+                className={`group pr-3 pl-2.5 py-2.5 border-l transition-colors ${
                   x.key === d
-                    ? 'border-[#FBF6EE]/25 text-[#EBD09B] hover:text-white'
-                    : 'border-[#2E080F]/15 text-[#2E080F]/70 hover:text-[#2E080F]'
+                    ? 'border-white/25 text-white/90 hover:text-white'
+                    : 'border-[#E5ECEF] text-[#079B91] hover:text-[#087F86]'
                 }`}
               >
                 <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
@@ -102,30 +123,102 @@ export function Showroom({
             </div>
           ))}
         </div>
+
+        {/* Category Filter Tabs */}
         <div className="flex flex-wrap gap-2 mb-8">
           {names.map((n) => (
-            <button key={n} aria-pressed={n === c} className={tab(n === c)} onClick={() => setCat(n)}>{n} ({PORTFOLIO[d][n].length})</button>
-          ))}
-        </div>
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {list.slice(0, limit).map((n, i) => (
-            <button key={n} className="rounded-2xl overflow-hidden bg-[#EAD9BE]/55" onClick={() => setOpen(i)}>
-              <img
-                src={img(n)}
-                alt={`${c} design ${i + 1}`}
-                loading="eager"
-                decoding="async"
-                className={`w-full aspect-[4/3] ${d === 'floor' ? 'object-contain bg-white' : 'object-cover'}`}
-              />
+            <button key={n} aria-pressed={n === c} className={tab(n === c)} onClick={() => setCat(n)}>
+              {n} <span className="opacity-75 font-medium tabular-nums">({PORTFOLIO[d][n].length})</span>
             </button>
           ))}
         </div>
-        {limit < list.length && <button className={`${tab(true)} mt-8`} onClick={() => setLimit(limit + 12)}>Show more</button>}
+
+        {/* Clean Architectural Image Grid */}
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {list.slice(0, limit).map((n, i) => (
+            <button
+              key={n}
+              onClick={() => setOpen(i)}
+              className="arch-card group rounded-2xl overflow-hidden text-left cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#079B91]"
+            >
+              <div className="overflow-hidden aspect-[4/3] bg-white">
+                <img
+                  src={img(n)}
+                  alt={`${c} design ${i + 1}`}
+                  loading="eager"
+                  decoding="async"
+                  className={`w-full h-full transition-transform duration-500 group-hover:scale-105 ${
+                    d === 'floor' ? 'object-contain p-2 bg-white' : 'object-cover'
+                  }`}
+                />
+              </div>
+              <div className="px-4 py-3 flex items-center justify-between gap-2 bg-white border-t border-[#E5ECEF]">
+                <span className="text-sm font-semibold text-[#263746] group-hover:text-[#079B91] transition-colors">
+                  {c} #{i + 1}
+                </span>
+                <span className="text-xs font-semibold text-[#079B91]">View</span>
+              </div>
+            </button>
+          ))}
+        </div>
+
+        {limit < list.length && (
+          <div className="mt-10 text-center">
+            <button
+              className="btn-teal inline-flex items-center gap-2 rounded-xl px-7 py-3 text-sm font-semibold cursor-pointer"
+              onClick={() => setLimit(limit + 12)}
+            >
+              <span>Show more designs</span>
+              <ArrowRight className="w-4 h-4" />
+            </button>
+          </div>
+        )}
       </div>
-      <dialog ref={dlg} onClose={() => setOpen(null)} className="m-auto max-w-[96vw] rounded-2xl p-2 bg-[#1B0408] text-[#FBF6EE] backdrop:bg-black/85">
-        {open !== null && <img src={img(list[open] ?? list[0])} alt={c} decoding="sync" className="max-h-[78vh] max-w-[92vw] mx-auto" />}
-        <div className="flex justify-center gap-6 py-2">
-          <button onClick={() => move(-1)}>Previous</button><button onClick={() => setOpen(null)}>Close</button><button onClick={() => move(1)}>Next</button>
+
+      {/* Lightbox Dialog */}
+      <dialog
+        ref={dlg}
+        onClose={() => setOpen(null)}
+        className="m-auto max-w-[96vw] rounded-2xl p-3 bg-white text-[#263746] shadow-2xl border border-[#E5ECEF] backdrop:bg-[#0F2730]/85"
+      >
+        <div className="flex items-center justify-between gap-4 pb-2.5 px-1 border-b border-[#E5ECEF] mb-3">
+          <span className="font-display font-bold text-base text-[#263746]">
+            {c} — {open !== null ? `${open + 1} / ${list.length}` : ''}
+          </span>
+          <button
+            type="button"
+            onClick={() => setOpen(null)}
+            aria-label="Close lightbox"
+            className="w-8 h-8 rounded-lg hover:bg-[#EFFBF9] text-[#657582] hover:text-[#263746] flex items-center justify-center cursor-pointer"
+          >
+            <X className="w-5 h-5" />
+          </button>
+        </div>
+        {open !== null && (
+          <img
+            src={img(list[open] ?? list[0])}
+            alt={c}
+            decoding="sync"
+            className="max-h-[74vh] max-w-[90vw] mx-auto rounded-xl object-contain"
+          />
+        )}
+        <div className="flex justify-center gap-3 pt-3">
+          <button
+            type="button"
+            onClick={() => move(-1)}
+            className="btn-outline-teal inline-flex items-center gap-1 rounded-lg px-4 py-2 text-sm font-semibold cursor-pointer"
+          >
+            <ChevronLeft className="w-4 h-4" />
+            <span>Previous</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => move(1)}
+            className="btn-teal inline-flex items-center gap-1 rounded-lg px-4 py-2 text-sm font-semibold cursor-pointer"
+          >
+            <span>Next</span>
+            <ChevronRight className="w-4 h-4" />
+          </button>
         </div>
       </dialog>
     </section>

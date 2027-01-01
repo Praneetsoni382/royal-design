@@ -40,12 +40,17 @@ export interface StudioConfig {
 export const STUDIO_CONFIG: StudioConfig = {
   brandName: 'Royal House Design',
   tagline: 'Where Architecture Meets Elegance.',
-  phone: '',
-  whatsappNumber: '',
-  email: '',
-  addressLines: [],
+  phone: '+919752615065',
+  whatsappNumber: '919752615065',
+  email: 'team.royalhousedesign@gmail.com',
+  addressLines: [
+    '206 Vibrant Business Tower',
+    'Manorama Ganj, AB Road',
+    'Indore 452001',
+  ],
   mapEmbedUrl: '',
-  mapExternalUrl: '',
+  mapExternalUrl:
+    'https://www.google.com/maps/search/?api=1&query=206+Vibrant+Business+Tower+Manorama+Ganj+AB+Road+Indore+452001',
   businessHours: [],
   formEndpoint: '',
   socialLinks: [

@@ -192,7 +192,7 @@ export const Panorama360Viewer: React.FC<Panorama360ViewerProps> = ({
       }
 
       if (compassLabels[deg]) {
-        ctx.fillStyle = '#EBD09B';
+        ctx.fillStyle = '#079B91';
         ctx.font = '600 11px "Plus Jakarta Sans", sans-serif';
         ctx.textAlign = 'center';
         ctx.fillText(compassLabels[deg], x, horizonY - 14);
@@ -263,9 +263,9 @@ export const Panorama360Viewer: React.FC<Panorama360ViewerProps> = ({
   const displayHeading = Math.round(((yaw % 360) + 360) % 360);
 
   return (
-    <div ref={containerRef} className="rounded-3xl overflow-hidden mehroon-surface shadow-2xl">
+    <div ref={containerRef} className="rounded-3xl overflow-hidden arch-card shadow-2xl">
       {/* Room Selector Top Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-3 px-4 sm:px-6 py-4 bg-[#1E0409] border-b border-[#DFB977]/22">
+      <div className="flex flex-wrap items-center justify-between gap-3 px-4 sm:px-6 py-4 bg-[#1E0409] border-b border-[#079B91]/22">
         <div className="flex items-center gap-2 overflow-x-auto no-scrollbar max-w-full">
           {rooms.map((r) => (
             <button
@@ -279,8 +279,8 @@ export const Panorama360Viewer: React.FC<Panorama360ViewerProps> = ({
               }}
               className={`px-3.5 py-2 rounded-full text-xs sm:text-sm font-medium whitespace-nowrap transition-colors cursor-pointer ${
                 r.id === room.id
-                  ? 'gold-pill-btn font-semibold'
-                  : 'border border-[#DFB977]/30 text-[#F4E9D8]/80 hover:border-[#DFB977]'
+                  ? 'btn-teal font-semibold'
+                  : 'border border-[#079B91]/30 text-[#657582]/80 hover:border-[#079B91]'
               }`}
             >
               {r.roomLabel}
@@ -299,7 +299,7 @@ export const Panorama360Viewer: React.FC<Panorama360ViewerProps> = ({
           <button
             type="button"
             onClick={() => fileInputRef.current?.click()}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full border border-[#DFB977]/45 text-[#EBD09B] text-xs font-medium hover:bg-[#DFB977]/12 cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full border border-[#079B91]/45 text-[#079B91] text-xs font-medium hover:bg-[#079B91]/12 cursor-pointer"
           >
             <Upload className="w-3.5 h-3.5" />
             <span>Test Local 360° Image</span>
@@ -344,9 +344,9 @@ export const Panorama360Viewer: React.FC<Panorama360ViewerProps> = ({
                 setActiveNote(`${hs.label}: ${hs.note}`);
               }}
               style={{ left: `${leftPct}%`, top: `${topPct}%` }}
-              className="absolute -translate-x-1/2 -translate-y-1/2 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#1B0408]/90 border border-[#DFB977]/70 text-[#EBD09B] text-xs shadow-lg hover:bg-[#3D0A12] transition-colors cursor-pointer whitespace-nowrap"
+              className="absolute -translate-x-1/2 -translate-y-1/2 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#FFFFFF]/90 border border-[#079B91]/70 text-[#079B91] text-xs shadow-lg hover:bg-[#FFFFFF] transition-colors cursor-pointer whitespace-nowrap"
             >
-              <span className="w-2 h-2 rounded-full bg-[#DFB977] animate-pulse" />
+              <span className="w-2 h-2 rounded-full bg-[#079B91] animate-pulse" />
               <span>{hs.label}</span>
             </button>
           );
@@ -354,15 +354,15 @@ export const Panorama360Viewer: React.FC<Panorama360ViewerProps> = ({
 
         {/* Status Pill Top Left */}
         <div className="pointer-events-none absolute top-4 left-4 right-4 flex items-start justify-between gap-3">
-          <div className="rounded-xl bg-[#160306]/82 backdrop-blur-md border border-[#DFB977]/35 px-3.5 py-2 max-w-md">
-            <p className="text-[10px] uppercase tracking-[0.22em] text-[#DFB977]">
+          <div className="rounded-xl bg-[#FFFFFF]/82 backdrop-blur-md border border-[#079B91]/35 px-3.5 py-2 max-w-md">
+            <p className="text-[10px] uppercase tracking-[0.22em] text-[#079B91]">
               {currentImageUrl ? 'Active 360° Equirectangular Preview' : 'Spatial Preview Shell • No Photo Loaded'}
             </p>
-            <p className="text-xs text-[#F4E9D8]/85 mt-0.5 leading-snug">
+            <p className="text-xs text-[#657582]/85 mt-0.5 leading-snug">
               {activeNote || room.subtitle}
             </p>
           </div>
-          <div className="hidden sm:flex items-center gap-1.5 rounded-full bg-[#160306]/82 backdrop-blur-md border border-[#DFB977]/35 px-3 py-1.5 text-xs text-[#EBD09B] tabular-nums">
+          <div className="hidden sm:flex items-center gap-1.5 rounded-full bg-[#FFFFFF]/82 backdrop-blur-md border border-[#079B91]/35 px-3 py-1.5 text-xs text-[#079B91] tabular-nums">
             <Compass className="w-3.5 h-3.5" />
             <span>{displayHeading}°</span>
           </div>
@@ -370,7 +370,7 @@ export const Panorama360Viewer: React.FC<Panorama360ViewerProps> = ({
 
         {/* Bottom Control Strip */}
         <div className="absolute bottom-4 left-4 right-4 flex flex-wrap items-center justify-between gap-2">
-          <div className="rounded-full bg-[#160306]/82 backdrop-blur-md border border-[#DFB977]/30 px-3.5 py-1.5 text-[11px] text-[#F4E9D8]/80">
+          <div className="rounded-full bg-[#FFFFFF]/82 backdrop-blur-md border border-[#079B91]/30 px-3.5 py-1.5 text-[11px] text-[#657582]/80">
             Drag to rotate 360° &middot; Scroll to adjust FOV
           </div>
           <div className="flex items-center gap-1.5">
@@ -378,7 +378,7 @@ export const Panorama360Viewer: React.FC<Panorama360ViewerProps> = ({
               type="button"
               onClick={() => setAutoRotate((a) => !a)}
               aria-label={autoRotate ? 'Pause rotation' : 'Auto rotate'}
-              className="p-2 rounded-full bg-[#160306]/85 border border-[#DFB977]/35 text-[#EBD09B] hover:bg-[#3D0A12] cursor-pointer"
+              className="p-2 rounded-full bg-[#FFFFFF]/85 border border-[#079B91]/35 text-[#079B91] hover:bg-[#FFFFFF] cursor-pointer"
             >
               {autoRotate ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4" />}
             </button>
@@ -386,7 +386,7 @@ export const Panorama360Viewer: React.FC<Panorama360ViewerProps> = ({
               type="button"
               onClick={() => setFov((f) => Math.max(45, f - 10))}
               aria-label="Zoom in view"
-              className="p-2 rounded-full bg-[#160306]/85 border border-[#DFB977]/35 text-[#EBD09B] hover:bg-[#3D0A12] cursor-pointer"
+              className="p-2 rounded-full bg-[#FFFFFF]/85 border border-[#079B91]/35 text-[#079B91] hover:bg-[#FFFFFF] cursor-pointer"
             >
               <ZoomIn className="w-4 h-4" />
             </button>
@@ -394,7 +394,7 @@ export const Panorama360Viewer: React.FC<Panorama360ViewerProps> = ({
               type="button"
               onClick={() => setFov((f) => Math.min(100, f + 10))}
               aria-label="Zoom out view"
-              className="p-2 rounded-full bg-[#160306]/85 border border-[#DFB977]/35 text-[#EBD09B] hover:bg-[#3D0A12] cursor-pointer"
+              className="p-2 rounded-full bg-[#FFFFFF]/85 border border-[#079B91]/35 text-[#079B91] hover:bg-[#FFFFFF] cursor-pointer"
             >
               <ZoomOut className="w-4 h-4" />
             </button>
@@ -406,7 +406,7 @@ export const Panorama360Viewer: React.FC<Panorama360ViewerProps> = ({
                 setFov(72);
               }}
               aria-label="Reset camera angle"
-              className="p-2 rounded-full bg-[#160306]/85 border border-[#DFB977]/35 text-[#EBD09B] hover:bg-[#3D0A12] cursor-pointer"
+              className="p-2 rounded-full bg-[#FFFFFF]/85 border border-[#079B91]/35 text-[#079B91] hover:bg-[#FFFFFF] cursor-pointer"
             >
               <RotateCcw className="w-4 h-4" />
             </button>
@@ -414,7 +414,7 @@ export const Panorama360Viewer: React.FC<Panorama360ViewerProps> = ({
               type="button"
               onClick={toggleFullscreen}
               aria-label={isFullscreen ? 'Exit fullscreen' : 'Enter fullscreen'}
-              className="p-2 rounded-full bg-[#160306]/85 border border-[#DFB977]/35 text-[#EBD09B] hover:bg-[#3D0A12] cursor-pointer"
+              className="p-2 rounded-full bg-[#FFFFFF]/85 border border-[#079B91]/35 text-[#079B91] hover:bg-[#FFFFFF] cursor-pointer"
             >
               {isFullscreen ? <Minimize2 className="w-4 h-4" /> : <Maximize2 className="w-4 h-4" />}
             </button>

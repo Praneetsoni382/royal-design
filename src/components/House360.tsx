@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from 'react';
 import { img } from './Showroom';
 import { preloadBatch, preloadImage } from '../lib/imagePreloader';
 
-// name, file, hotspot on the top view (% across, % down), starting direction (0-1 across the wide image)
 const AREAS = [
   { name: 'Living area', id: 'living', spot: [53, 49], start: 0.36 },
   { name: 'Kitchen', id: 'kitchen', spot: [79, 44], start: 0.4 },
@@ -25,7 +24,6 @@ void main(){
 
 function Pano({ file, start, label }: { file: string; start: number; label: string }) {
   const canvas = useRef<HTMLCanvasElement>(null);
-  // target values; the picture eases towards them each frame, which keeps movement smooth
   const aim = useRef({ yaw: 0, pitch: 0, fov: 68 });
   const [state, setState] = useState<'loading' | 'ready' | 'failed'>('loading');
   const last = useRef<{ x: number; y: number } | null>(null);
@@ -59,10 +57,10 @@ function Pano({ file, start, label }: { file: string; start: number; label: stri
     let frame = 0;
     let alive = true;
     let prev = performance.now();
+
     void preloadImage(img(file))
       .then((image) => {
         if (!alive) return;
-        // the texture must fit the device limit
         const max = gl.getParameter(gl.MAX_TEXTURE_SIZE) as number;
         const c = document.createElement('canvas');
         c.width = Math.min(image.width, max);
@@ -108,7 +106,7 @@ function Pano({ file, start, label }: { file: string; start: number; label: stri
     return () => { alive = false; cancelAnimationFrame(frame); el.removeEventListener('wheel', wheel); };
   }, [file, start]);
 
-  const btn = 'rounded-full bg-[#160306]/80 border border-[#DFB977]/50 w-11 h-11 text-lg text-[#FBF6EE]';
+  const btn = 'rounded-full bg-white/95 border border-[#E5ECEF] text-[#263746] hover:bg-[#079B91] hover:text-white hover:border-[#079B91] w-11 h-11 text-lg font-semibold shadow-md transition-colors cursor-pointer';
   return (
     <div className="relative flex-1 min-h-0">
       <canvas
@@ -118,7 +116,6 @@ function Pano({ file, start, label }: { file: string; start: number; label: stri
         className="w-full h-full block touch-none cursor-move"
         onPointerDown={(e) => { last.current = { x: e.clientX, y: e.clientY }; e.currentTarget.setPointerCapture(e.pointerId); }}
         onPointerMove={(e) => {
-          // a mouse or trackpad looks around without clicking; touch needs a finger on the screen
           const l = last.current;
           if (l) {
             const s = (aim.current.fov / 68) * (e.pointerType === 'mouse' ? 0.0045 : 0.006);
@@ -134,8 +131,12 @@ function Pano({ file, start, label }: { file: string; start: number; label: stri
           if (k[e.key]) { e.preventDefault(); look(...k[e.key]); }
         }}
       />
-      {state !== 'ready' && <p className="absolute inset-0 flex items-center justify-center pointer-events-none">{state === 'loading' ? 'Loading view…' : 'This browser cannot show the 360 view.'}</p>}
-      <div className="absolute bottom-3 inset-x-0 flex justify-center gap-2">
+      {state !== 'ready' && (
+        <p className="absolute inset-0 flex items-center justify-center pointer-events-none text-white font-medium">
+          {state === 'loading' ? 'Loading view…' : 'This browser cannot show the 360 view.'}
+        </p>
+      )}
+      <div className="absolute bottom-4 inset-x-0 flex justify-center gap-2">
         <button className={btn} aria-label="Turn left" onClick={() => look(-0.8, 0)}>‹</button>
         <button className={btn} aria-label="Turn right" onClick={() => look(0.8, 0)}>›</button>
         <button className={btn} aria-label="Zoom in" onClick={() => zoom(-10)}>+</button>
@@ -151,33 +152,76 @@ export function House360() {
   useEffect(() => {
     void preloadBatch(AREAS.map((a) => img(`pano-${a.id}`)), 3);
   }, []);
-  const tab = (on: boolean) => `rounded-full border border-[#DFB977]/50 px-4 py-2 text-sm ${on ? 'bg-[#DFB977] text-[#210509]' : 'text-[#F4E9D8]'}`;
+  const tab = (on: boolean) =>
+    `rounded-lg border px-4 py-2 text-sm font-semibold transition-all duration-200 cursor-pointer ${
+      on
+        ? 'bg-[#079B91] border-[#079B91] text-white shadow-[0_6px_14px_rgba(7,155,145,0.22)]'
+        : 'bg-white border-[#E5ECEF] text-[#263746] hover:border-[#079B91]/50 hover:text-[#079B91]'
+    }`;
+
   return (
-    <section id="view360" className="py-16 px-4 max-w-6xl mx-auto">
-      <h2 className="font-display text-4xl sm:text-5xl mb-2">{area ? area.name : 'Explore the apartment'}</h2>
-      <p className="text-sm mb-4">{area ? 'Move your finger on the trackpad or screen to look around.' : 'Select an area to step inside.'}</p>
-      <div ref={shell} className="bg-[#1B0408]">
-        <div className="flex flex-wrap gap-2 py-3">
+    <section id="view360" className="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
+      <div className="mb-6">
+        <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#079B91] mb-2">
+          Interactive 360° Walkthrough
+        </p>
+        <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-[#263746]">
+          {area ? area.name : 'Explore the apartment'}
+        </h2>
+        <p className="text-sm sm:text-base text-[#657582] mt-2">
+          {area ? 'Move your pointer or finger to look around in 360°.' : 'Select any room hotspot or tab below to step inside.'}
+        </p>
+      </div>
+
+      <div ref={shell} className="bg-white rounded-3xl border border-[#E5ECEF] shadow-[0_14px_38px_rgba(38,55,70,0.08)] p-4 sm:p-5">
+        <div className="flex flex-wrap gap-2 pb-4">
           <button className={tab(!area)} onClick={() => setArea(null)}>Top view</button>
-          {AREAS.map((a) => <button key={a.id} className={tab(area === a)} onClick={() => setArea(a)}>{a.name}</button>)}
-          {area && <button className={tab(false)} onClick={() => { void (document.fullscreenElement ? document.exitFullscreen() : shell.current?.requestFullscreen?.()); }}>Full screen</button>}
+          {AREAS.map((a) => (
+            <button key={a.id} className={tab(area === a)} onClick={() => setArea(a)}>
+              {a.name}
+            </button>
+          ))}
+          {area && (
+            <button
+              className={tab(false)}
+              onClick={() => {
+                void (document.fullscreenElement
+                  ? document.exitFullscreen()
+                  : shell.current?.requestFullscreen?.());
+              }}
+            >
+              Full screen
+            </button>
+          )}
         </div>
         {area ? (
-          <div className="flex flex-col h-[72vh] rounded-3xl overflow-hidden bg-black">
+          <div className="flex flex-col h-[68vh] rounded-2xl overflow-hidden bg-[#0F2730]">
             <Pano key={area.id} file={`pano-${area.id}`} start={area.start} label={area.name} />
           </div>
         ) : (
-          <div className="relative rounded-3xl overflow-hidden">
-            <img src={img('apartment')} alt="Apartment seen from above" loading="eager" decoding="async" className="w-full block" />
+          <div className="relative rounded-2xl overflow-hidden border border-[#E5ECEF]">
+            <img
+              src={img('apartment')}
+              alt="Apartment seen from above"
+              loading="eager"
+              decoding="async"
+              className="w-full block"
+            />
             {AREAS.map((a) => (
-              <button key={a.id} aria-label={`Enter ${a.name}`} onClick={() => setArea(a)} style={{ left: `${a.spot[0]}%`, top: `${a.spot[1]}%` }} className="absolute -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#2E080F]/90 border-2 border-[#DFB977] text-[#FBF6EE] w-5 h-5 sm:w-auto sm:h-auto sm:px-3 sm:py-1 text-xs">
+              <button
+                key={a.id}
+                aria-label={`Enter ${a.name}`}
+                onClick={() => setArea(a)}
+                style={{ left: `${a.spot[0]}%`, top: `${a.spot[1]}%` }}
+                className="absolute -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#079B91] hover:bg-[#087F86] border-2 border-white text-white w-5 h-5 sm:w-auto sm:h-auto sm:px-3.5 sm:py-1.5 text-xs font-bold shadow-lg transition-transform hover:scale-105 cursor-pointer"
+              >
                 <span className="hidden sm:inline">{a.name}</span>
               </button>
             ))}
           </div>
         )}
       </div>
-      <p className="text-xs mt-2 text-[#F4E9D8]/60">Concept visuals, AI-generated.</p>
+      <p className="text-xs mt-3 text-[#657582]">Concept visuals, AI-generated.</p>
     </section>
   );
 }

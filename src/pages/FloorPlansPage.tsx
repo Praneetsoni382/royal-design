@@ -83,17 +83,17 @@ export const FloorPlansPage: React.FC = () => {
   };
 
   return (
-    <div className="bg-[#1B0408] text-[#F4E9D8] min-h-[82vh]">
-      <section className="py-12 sm:py-16 bg-gradient-to-b from-[#2D080E] to-[#1D0408] border-b border-[#DFB977]/20">
+    <div className="bg-[#FFFFFF] text-[#657582] min-h-[82vh]">
+      <section className="py-12 sm:py-16 bg-gradient-to-b from-[#FFFFFF] to-[#FFFFFF] border-b border-[#079B91]/20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
           <div>
-            <p className="text-[11px] font-semibold uppercase tracking-[0.26em] text-[#DFB977] mb-2">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.26em] text-[#079B91] mb-2">
               Structured Architectural Sheets
             </p>
-            <h1 className="font-display text-4xl sm:text-6xl font-medium text-[#FBF6EE]">
-              Floor Plan <span className="gold-gradient-text">Explorer</span>
+            <h1 className="font-display text-4xl sm:text-6xl font-medium text-[#EFFBF9]">
+              Floor Plan <span className="teal-gradient-text">Explorer</span>
             </h1>
-            <p className="mt-3 text-sm sm:text-base text-[#F4E9D8]/78 max-w-2xl leading-relaxed">
+            <p className="mt-3 text-sm sm:text-base text-[#657582]/78 max-w-2xl leading-relaxed">
               Separate levels clearly, open full-screen zoom/pan inspection, preview or download public blank conceptual PDF sheets, and bridge straight into the 360° spatial preview.
             </p>
           </div>
@@ -109,14 +109,14 @@ export const FloorPlansPage: React.FC = () => {
             <button
               type="button"
               onClick={() => fileInputRef.current?.click()}
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full border border-[#DFB977]/50 text-[#EBD09B] text-xs sm:text-sm font-medium hover:bg-[#DFB977]/12 cursor-pointer"
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full border border-[#079B91]/50 text-[#079B91] text-xs sm:text-sm font-medium hover:bg-[#079B91]/12 cursor-pointer"
             >
               <Upload className="w-4 h-4" />
               <span>Preview Local Plan / PDF</span>
             </button>
             <Link
               to="/preview-360"
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold gold-pill-btn"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold btn-teal"
             >
               <Box className="w-4 h-4" />
               <span>360° Preview</span>
@@ -127,16 +127,16 @@ export const FloorPlansPage: React.FC = () => {
 
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-8">
         {/* Honest No-Approval / No-Fake-Dimensions Notice */}
-        <div className="rounded-2xl bg-[#340A12]/80 border border-[#DFB977]/35 p-4 sm:p-5 flex items-start gap-3">
-          <AlertTriangle className="w-5 h-5 text-[#DFB977] shrink-0 mt-0.5" />
-          <div className="text-xs sm:text-sm text-[#F4E9D8]/86 leading-relaxed">
-            <strong className="text-[#EBD09B]">Honest Documentation Notice:</strong> No room dimensions or municipality approval statuses are fabricated. Current sheets are blank public conceptual templates showing how verified studio drawings and PDFs will display once added in{' '}
-            <code className="text-[#EBD09B]">src/config/assetsConfig.ts</code>.
+        <div className="rounded-2xl bg-[#FFFFFF]/80 border border-[#079B91]/35 p-4 sm:p-5 flex items-start gap-3">
+          <AlertTriangle className="w-5 h-5 text-[#079B91] shrink-0 mt-0.5" />
+          <div className="text-xs sm:text-sm text-[#657582]/86 leading-relaxed">
+            <strong className="text-[#079B91]">Honest Documentation Notice:</strong> No room dimensions or municipality approval statuses are fabricated. Current sheets are blank public conceptual templates showing how verified studio drawings and PDFs will display once added in{' '}
+            <code className="text-[#079B91]">src/config/assetsConfig.ts</code>.
           </div>
         </div>
 
         {/* Floor Level Separation + Verified Area Filters */}
-        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-[#DFB977]/18 pb-5">
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-[#079B91]/18 pb-5">
           <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
             {FLOOR_LEVELS.map((level) => (
               <button
@@ -146,8 +146,8 @@ export const FloorPlansPage: React.FC = () => {
                 aria-pressed={floorFilter === level}
                 className={`px-4 py-2 rounded-full text-xs font-medium whitespace-nowrap transition-all cursor-pointer border ${
                   floorFilter === level
-                    ? 'gold-pill-btn border-transparent font-semibold'
-                    : 'border-[#DFB977]/30 text-[#F4E9D8]/80 hover:border-[#DFB977]'
+                    ? 'btn-teal border-transparent font-semibold'
+                    : 'border-[#079B91]/30 text-[#657582]/80 hover:border-[#079B91]'
                 }`}
               >
                 {level}
@@ -156,7 +156,7 @@ export const FloorPlansPage: React.FC = () => {
           </div>
 
           <div className="flex flex-wrap items-center gap-2 text-xs">
-            <span className="text-[#DFB977]/85 uppercase tracking-[0.16em] text-[10.5px]">
+            <span className="text-[#079B91]/85 uppercase tracking-[0.16em] text-[10.5px]">
               Verified Area Filter:
             </span>
             {hasVerifiedAreas ? (
@@ -173,8 +173,8 @@ export const FloorPlansPage: React.FC = () => {
                     onClick={() => setAreaFilter(opt.id)}
                     className={`px-3 py-1 rounded-full border cursor-pointer ${
                       areaFilter === opt.id
-                        ? 'bg-[#DFB977] text-[#22050A] border-[#DFB977] font-semibold'
-                        : 'border-[#DFB977]/28 text-[#F4E9D8]/75'
+                        ? 'bg-[#079B91] text-[#FFFFFF] border-[#079B91] font-semibold'
+                        : 'border-[#079B91]/28 text-[#657582]/75'
                     }`}
                   >
                     {opt.label}
@@ -182,7 +182,7 @@ export const FloorPlansPage: React.FC = () => {
                 ))}
               </div>
             ) : (
-              <span className="px-3 py-1.5 rounded-full bg-[#1A0408] border border-[#DFB977]/25 text-[#F4E9D8]/60 italic">
+              <span className="px-3 py-1.5 rounded-full bg-[#FFFFFF] border border-[#079B91]/25 text-[#657582]/60 italic">
                 Activates automatically once verified sq ft data is added
               </span>
             )}
@@ -192,14 +192,14 @@ export const FloorPlansPage: React.FC = () => {
         {/* Plan Cards Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {filteredPlans.map((plan) => (
-            <article key={plan.id} className="rounded-3xl overflow-hidden mehroon-card flex flex-col">
+            <article key={plan.id} className="rounded-3xl overflow-hidden arch-card flex flex-col">
               <button
                 type="button"
                 onClick={() => {
                   setLocalFile(null);
                   setActivePlan(plan);
                 }}
-                className="relative aspect-[16/9] border-b border-[#DFB977]/20 overflow-hidden group cursor-pointer text-left"
+                className="relative aspect-[16/9] border-b border-[#079B91]/20 overflow-hidden group cursor-pointer text-left"
               >
                 {plan.imageUrl ? (
                   <img
@@ -211,18 +211,18 @@ export const FloorPlansPage: React.FC = () => {
                 ) : (
                   <ArchitecturalMotif variant={plan.floorLevel === 'Terrace / Roof' ? 'plan-3d' : 'plan-2d'} />
                 )}
-                <span className="absolute top-3 left-3 text-[10px] uppercase tracking-[0.18em] bg-[#160306]/88 border border-[#DFB977]/40 text-[#EBD09B] px-2.5 py-1 rounded-full">
+                <span className="absolute top-3 left-3 text-[10px] uppercase tracking-[0.18em] bg-[#FFFFFF]/88 border border-[#079B91]/40 text-[#079B91] px-2.5 py-1 rounded-full">
                   {plan.floorLevel} &middot; {plan.statusLabel}
                 </span>
-                <span className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 text-xs bg-[#160306]/88 border border-[#DFB977]/45 text-[#EBD09B] px-3 py-1.5 rounded-full group-hover:bg-[#3D0A12]">
+                <span className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 text-xs bg-[#FFFFFF]/88 border border-[#079B91]/45 text-[#079B91] px-3 py-1.5 rounded-full group-hover:bg-[#FFFFFF]">
                   <Maximize2 className="w-3.5 h-3.5" />
                   <span>Full-Screen Zoom</span>
                 </span>
               </button>
 
               <div className="p-6 flex-1 flex flex-col">
-                <h2 className="font-display text-2xl text-[#FBF6EE]">{plan.title}</h2>
-                <p className="text-xs sm:text-sm text-[#F4E9D8]/74 mt-2 leading-relaxed">
+                <h2 className="font-display text-2xl text-[#EFFBF9]">{plan.title}</h2>
+                <p className="text-xs sm:text-sm text-[#657582]/74 mt-2 leading-relaxed">
                   {plan.description}
                 </p>
 
@@ -230,21 +230,21 @@ export const FloorPlansPage: React.FC = () => {
                   {plan.zoneLabels.map((z) => (
                     <span
                       key={z}
-                      className="px-2.5 py-1 rounded-lg text-[11px] bg-[#1A0408] border border-[#DFB977]/22 text-[#EBD09B]/90"
+                      className="px-2.5 py-1 rounded-lg text-[11px] bg-[#FFFFFF] border border-[#079B91]/22 text-[#079B91]/90"
                     >
                       {z}
                     </span>
                   ))}
                 </div>
 
-                <div className="mt-5 pt-4 border-t border-[#DFB977]/15 flex flex-wrap items-center gap-2.5">
+                <div className="mt-5 pt-4 border-t border-[#079B91]/15 flex flex-wrap items-center gap-2.5">
                   <button
                     type="button"
                     onClick={() => {
                       setLocalFile(null);
                       setActivePlan(plan);
                     }}
-                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-semibold gold-pill-btn cursor-pointer"
+                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-semibold btn-teal cursor-pointer"
                   >
                     <Maximize2 className="w-3.5 h-3.5" />
                     <span>Inspect Zoom/Pan</span>
@@ -256,7 +256,7 @@ export const FloorPlansPage: React.FC = () => {
                         href={plan.pdfUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-[#DFB977]/45 text-[#EBD09B] text-xs hover:bg-[#DFB977]/12"
+                        className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-[#079B91]/45 text-[#079B91] text-xs hover:bg-[#079B91]/12"
                       >
                         <FileText className="w-3.5 h-3.5" />
                         <span>View Sample PDF</span>
@@ -264,14 +264,14 @@ export const FloorPlansPage: React.FC = () => {
                       <a
                         href={plan.pdfUrl}
                         download
-                        className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full border border-[#F4E9D8]/25 text-[#F4E9D8]/85 text-xs hover:bg-white/10"
+                        className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full border border-[#657582]/25 text-[#657582]/85 text-xs hover:bg-white/10"
                       >
                         <Download className="w-3.5 h-3.5" />
                         <span>Download</span>
                       </a>
                     </>
                   ) : (
-                    <span className="text-[11px] italic text-[#F4E9D8]/50">
+                    <span className="text-[11px] italic text-[#657582]/50">
                       PDF sheet pending upload
                     </span>
                   )}
@@ -282,21 +282,21 @@ export const FloorPlansPage: React.FC = () => {
         </div>
 
         {/* Custom Plan Inquiry CTA */}
-        <div className="rounded-3xl cream-section p-7 sm:p-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 border border-[#C9A25E]/50">
+        <div className="rounded-3xl aqua-section p-7 sm:p-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 border border-[#079B91]/50">
           <div>
-            <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#7B1E2C]">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#263746]">
               Tailored Layouts
             </p>
-            <h2 className="font-display text-3xl sm:text-4xl font-semibold text-[#2A070D] mt-1">
+            <h2 className="font-display text-3xl sm:text-4xl font-semibold text-[#FFFFFF] mt-1">
               Need a Custom Floor Plan for Your Plot?
             </h2>
-            <p className="text-sm text-[#4A1C24]/82 mt-2 max-w-xl">
+            <p className="text-sm text-[#263746]/82 mt-2 max-w-xl">
               Share your plot dimensions (if measured), room priorities, and preferred number of floors to begin a custom 2D or 3D floor-planning inquiry.
             </p>
           </div>
           <Link
             to={`/contact?service=${encodeURIComponent('2D Floor Planning')}`}
-            className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-[#2E080F] text-[#EBD09B] text-sm font-semibold hover:bg-[#440D17] transition-colors shrink-0"
+            className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-[#FFFFFF] text-[#079B91] text-sm font-semibold hover:bg-[#440D17] transition-colors shrink-0"
           >
             <span>Request Custom Plan</span>
             <ArrowRight className="w-4 h-4" />

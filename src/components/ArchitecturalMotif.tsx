@@ -38,8 +38,8 @@ export const ArchitecturalMotif: React.FC<ArchitecturalMotifProps> = ({
   lightingMood = 'dusk',
   className = '',
 }) => {
-  const strokeMain = tone === 'cream' ? '#3B0B14' : '#DFB977';
-  const strokeSub = tone === 'cream' ? '#8C6239' : '#F4E9D8';
+  const strokeMain = tone === 'cream' ? '#FFFFFF' : '#079B91';
+  const strokeSub = tone === 'cream' ? '#8C6239' : '#657582';
   const fillSoft =
     tone === 'cream'
       ? 'rgba(79, 16, 26, 0.08)'

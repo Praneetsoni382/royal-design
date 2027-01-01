@@ -125,12 +125,12 @@ export const LightboxViewer: React.FC<LightboxViewerProps> = ({
         className="fixed inset-0 z-50 bg-[#0e0204]/96 backdrop-blur-md flex flex-col"
       >
         {/* Top Control Bar */}
-        <div className="flex items-center justify-between gap-3 px-4 sm:px-6 py-3 border-b border-[#DFB977]/22 bg-[#1B0408]/90">
+        <div className="flex items-center justify-between gap-3 px-4 sm:px-6 py-3 border-b border-[#079B91]/22 bg-[#FFFFFF]/90">
           <div className="min-w-0">
-            <p className="text-[11px] uppercase tracking-[0.2em] text-[#DFB977] truncate">
+            <p className="text-[11px] uppercase tracking-[0.2em] text-[#079B91] truncate">
               {item.groupLabel} &middot; {activeIndex + 1} / {items.length}
             </p>
-            <h2 className="font-display text-lg sm:text-xl text-[#FBF6EE] truncate">{item.title}</h2>
+            <h2 className="font-display text-lg sm:text-xl text-[#EFFBF9] truncate">{item.title}</h2>
           </div>
 
           <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
@@ -139,11 +139,11 @@ export const LightboxViewer: React.FC<LightboxViewerProps> = ({
               onClick={handleZoomOut}
               disabled={zoom <= 1}
               aria-label="Zoom out"
-              className="p-2 rounded-full border border-[#DFB977]/30 text-[#EBD09B] hover:bg-[#DFB977]/12 disabled:opacity-35 cursor-pointer"
+              className="p-2 rounded-full border border-[#079B91]/30 text-[#079B91] hover:bg-[#079B91]/12 disabled:opacity-35 cursor-pointer"
             >
               <ZoomOut className="w-4 h-4" />
             </button>
-            <span className="text-xs text-[#F4E9D8]/80 w-10 text-center tabular-nums">
+            <span className="text-xs text-[#657582]/80 w-10 text-center tabular-nums">
               {Math.round(zoom * 100)}%
             </span>
             <button
@@ -151,7 +151,7 @@ export const LightboxViewer: React.FC<LightboxViewerProps> = ({
               onClick={handleZoomIn}
               disabled={zoom >= 4}
               aria-label="Zoom in"
-              className="p-2 rounded-full border border-[#DFB977]/30 text-[#EBD09B] hover:bg-[#DFB977]/12 disabled:opacity-35 cursor-pointer"
+              className="p-2 rounded-full border border-[#079B91]/30 text-[#079B91] hover:bg-[#079B91]/12 disabled:opacity-35 cursor-pointer"
             >
               <ZoomIn className="w-4 h-4" />
             </button>
@@ -159,7 +159,7 @@ export const LightboxViewer: React.FC<LightboxViewerProps> = ({
               type="button"
               onClick={handleReset}
               aria-label="Reset zoom"
-              className="hidden sm:inline-flex p-2 rounded-full border border-[#DFB977]/30 text-[#EBD09B] hover:bg-[#DFB977]/12 cursor-pointer"
+              className="hidden sm:inline-flex p-2 rounded-full border border-[#079B91]/30 text-[#079B91] hover:bg-[#079B91]/12 cursor-pointer"
             >
               <RotateCcw className="w-4 h-4" />
             </button>
@@ -167,7 +167,7 @@ export const LightboxViewer: React.FC<LightboxViewerProps> = ({
               type="button"
               onClick={onClose}
               aria-label="Close viewer"
-              className="ml-1 p-2 rounded-full bg-[#3D0A12] border border-[#DFB977]/45 text-[#F4E9D8] hover:bg-[#52101B] cursor-pointer"
+              className="ml-1 p-2 rounded-full bg-[#FFFFFF] border border-[#079B91]/45 text-[#657582] hover:bg-[#52101B] cursor-pointer"
             >
               <X className="w-4 h-4" />
             </button>
@@ -189,7 +189,7 @@ export const LightboxViewer: React.FC<LightboxViewerProps> = ({
           }}
         >
           <div
-            className="w-full max-w-4xl aspect-[16/10] rounded-2xl overflow-hidden border border-[#DFB977]/30 shadow-2xl transition-transform duration-150"
+            className="w-full max-w-4xl aspect-[16/10] rounded-2xl overflow-hidden border border-[#079B91]/30 shadow-2xl transition-transform duration-150"
             style={{
               transform: `translate(${offset.x}px, ${offset.y}px) scale(${zoom})`,
             }}
@@ -204,11 +204,11 @@ export const LightboxViewer: React.FC<LightboxViewerProps> = ({
             ) : (
               <div className="relative w-full h-full">
                 <ArchitecturalMotif variant={item.motifKey} className="w-full h-full" />
-                <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between gap-3 rounded-xl bg-[#160306]/85 backdrop-blur-sm border border-[#DFB977]/30 px-4 py-2.5">
-                  <span className="text-xs text-[#EBD09B]">
+                <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between gap-3 rounded-xl bg-[#FFFFFF]/85 backdrop-blur-sm border border-[#079B91]/30 px-4 py-2.5">
+                  <span className="text-xs text-[#079B91]">
                     Honest Placeholder Slot — Ready for Studio Photography
                   </span>
-                  <Maximize2 className="w-3.5 h-3.5 text-[#DFB977] shrink-0" />
+                  <Maximize2 className="w-3.5 h-3.5 text-[#079B91] shrink-0" />
                 </div>
               </div>
             )}
@@ -223,7 +223,7 @@ export const LightboxViewer: React.FC<LightboxViewerProps> = ({
                   onChangeIndex((activeIndex - 1 + items.length) % items.length);
                 }}
                 aria-label="Previous image"
-                className="absolute left-3 sm:left-6 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-[#1B0408]/90 border border-[#DFB977]/45 text-[#EBD09B] flex items-center justify-center hover:bg-[#3D0A12] cursor-pointer"
+                className="absolute left-3 sm:left-6 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-[#FFFFFF]/90 border border-[#079B91]/45 text-[#079B91] flex items-center justify-center hover:bg-[#FFFFFF] cursor-pointer"
               >
                 <ChevronLeft className="w-5 h-5" />
               </button>
@@ -234,7 +234,7 @@ export const LightboxViewer: React.FC<LightboxViewerProps> = ({
                   onChangeIndex((activeIndex + 1) % items.length);
                 }}
                 aria-label="Next image"
-                className="absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-[#1B0408]/90 border border-[#DFB977]/45 text-[#EBD09B] flex items-center justify-center hover:bg-[#3D0A12] cursor-pointer"
+                className="absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-[#FFFFFF]/90 border border-[#079B91]/45 text-[#079B91] flex items-center justify-center hover:bg-[#FFFFFF] cursor-pointer"
               >
                 <ChevronRight className="w-5 h-5" />
               </button>
@@ -243,23 +243,23 @@ export const LightboxViewer: React.FC<LightboxViewerProps> = ({
         </div>
 
         {/* Footer Info + Grouped Related Strip */}
-        <div className="border-t border-[#DFB977]/22 bg-[#1B0408]/95 px-4 sm:px-6 py-4">
+        <div className="border-t border-[#079B91]/22 bg-[#FFFFFF]/95 px-4 sm:px-6 py-4">
           <div className="max-w-6xl mx-auto flex flex-col lg:flex-row lg:items-center justify-between gap-4">
             <div className="space-y-2 flex-1 min-w-0">
               <div className="flex flex-wrap gap-1.5">
                 {item.categories.map((cat) => (
                   <span
                     key={cat}
-                    className="px-2.5 py-0.5 rounded-full text-[11px] bg-[#3D0A12] border border-[#DFB977]/30 text-[#EBD09B]"
+                    className="px-2.5 py-0.5 rounded-full text-[11px] bg-[#FFFFFF] border border-[#079B91]/30 text-[#079B91]"
                   >
                     {cat}
                   </span>
                 ))}
               </div>
-              <p className="text-xs sm:text-sm text-[#F4E9D8]/78">{item.summary}</p>
+              <p className="text-xs sm:text-sm text-[#657582]/78">{item.summary}</p>
               {related.length > 1 && (
                 <div className="flex items-center gap-2 pt-1 overflow-x-auto no-scrollbar">
-                  <span className="text-[11px] uppercase tracking-widest text-[#DFB977]/80 shrink-0">
+                  <span className="text-[11px] uppercase tracking-widest text-[#079B91]/80 shrink-0">
                     Related:
                   </span>
                   {related.map(({ candidate, idx }) => (
@@ -269,8 +269,8 @@ export const LightboxViewer: React.FC<LightboxViewerProps> = ({
                       onClick={() => onChangeIndex(idx)}
                       className={`px-3 py-1 rounded-full text-[11px] whitespace-nowrap border transition-colors cursor-pointer ${
                         idx === activeIndex
-                          ? 'bg-[#DFB977] text-[#22050A] border-[#DFB977] font-semibold'
-                          : 'border-[#DFB977]/30 text-[#F4E9D8]/75 hover:border-[#DFB977]'
+                          ? 'bg-[#079B91] text-[#FFFFFF] border-[#079B91] font-semibold'
+                          : 'border-[#079B91]/30 text-[#657582]/75 hover:border-[#079B91]'
                       }`}
                     >
                       {candidate.title.split('—')[0].trim()}
@@ -283,7 +283,7 @@ export const LightboxViewer: React.FC<LightboxViewerProps> = ({
             <Link
               to={`/contact?style=${encodeURIComponent(primaryCategory)}&topic=${encodeURIComponent(item.title)}`}
               onClick={onClose}
-              className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full text-xs sm:text-sm font-semibold gold-pill-btn shrink-0"
+              className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full text-xs sm:text-sm font-semibold btn-teal shrink-0"
             >
               <span>Discuss a Similar Design</span>
               <ArrowRight className="w-4 h-4" />

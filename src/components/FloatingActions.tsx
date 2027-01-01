@@ -26,6 +26,24 @@ export const FloatingActions: React.FC = () => {
 
   return (
     <div className="fixed right-4 sm:right-6 bottom-[5.25rem] lg:bottom-6 z-30 flex flex-col items-center gap-2.5">
+      <button
+        type="button"
+        onClick={handleWhatsApp}
+        title={
+          hasWhatsAppConfigured()
+            ? 'Chat on WhatsApp'
+            : 'Prepare a consultation inquiry'
+        }
+        aria-label={
+          hasWhatsAppConfigured()
+            ? 'Open WhatsApp shortcut'
+            : 'Open inquiry form to prepare WhatsApp message'
+        }
+        className="w-12 h-12 rounded-full bg-gradient-to-br from-[#25D366] to-[#1DA851] text-white flex items-center justify-center shadow-[0_10px_24px_rgba(29,168,81,0.35)] hover:scale-105 active:scale-95 transition-transform cursor-pointer"
+      >
+        <MessageCircle className="w-5 h-5" />
+      </button>
+
       <AnimatePresence>
         {showTop && (
           <motion.button
@@ -36,30 +54,12 @@ export const FloatingActions: React.FC = () => {
             type="button"
             onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
             aria-label="Scroll to top"
-            className="w-10 h-10 rounded-full bg-[#2E080F]/95 border border-[#DFB977]/45 text-[#EBD09B] flex items-center justify-center shadow-lg hover:bg-[#3D0A12] transition-colors cursor-pointer"
+            className="w-10 h-10 rounded-full bg-[#0F2730] border border-white/20 text-white flex items-center justify-center shadow-lg hover:bg-[#079B91] transition-colors cursor-pointer"
           >
             <ArrowUp className="w-4 h-4" />
           </motion.button>
         )}
       </AnimatePresence>
-
-      <button
-        type="button"
-        onClick={handleWhatsApp}
-        title={
-          hasWhatsAppConfigured()
-            ? 'Chat on WhatsApp'
-            : 'Prepare a consultation inquiry (official WhatsApp number pending configuration)'
-        }
-        aria-label={
-          hasWhatsAppConfigured()
-            ? 'Open WhatsApp shortcut'
-            : 'Open inquiry form to prepare WhatsApp message'
-        }
-        className="w-12 h-12 rounded-full bg-gradient-to-br from-[#28a75a] to-[#17783d] border border-[#EBD09B]/55 text-white flex items-center justify-center shadow-[0_8px_24px_rgba(0,0,0,0.45)] hover:scale-105 active:scale-95 transition-transform cursor-pointer"
-      >
-        <MessageCircle className="w-5 h-5" />
-      </button>
     </div>
   );
 };
