@@ -30,6 +30,7 @@
     background-color: #ffffff;
     color: #263746;
     font-family: var(--font-sans);
+    font-size: 16px;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     overflow-x: hidden;
@@ -40,12 +41,35 @@
     min-height: 100vh;
     background-color: #ffffff;
     color: #263746;
+    font-size: clamp(1.0625rem, 1.15vw, 1.125rem);
+    line-height: 1.65;
     overflow-x: hidden;
   }
 
   h1, h2, h3, h4 {
     font-family: var(--font-display);
     letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  h1 {
+    line-height: 1.08;
+  }
+
+  h2 {
+    line-height: 1.16;
+  }
+
+  h3 {
+    line-height: 1.26;
+  }
+
+  p {
+    line-height: 1.68;
+  }
+
+  button, a, input, select, textarea {
+    font-family: var(--font-sans);
   }
 
   ::selection {
@@ -56,6 +80,80 @@
 
 .font-display {
   font-family: var(--font-display);
+}
+
+/* =====================================================================
+   Website-Wide Responsive Typography Scale (clamp())
+   ===================================================================== */
+.type-hero {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 5.1vw, 4.75rem);
+  line-height: 1.06;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.type-page-hero {
+  font-family: var(--font-display);
+  font-size: clamp(2.35rem, 4.4vw, 4.25rem);
+  line-height: 1.08;
+  letter-spacing: -0.028em;
+  text-wrap: balance;
+}
+
+.type-section {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 3.35vw, 3rem);
+  line-height: 1.15;
+  letter-spacing: -0.024em;
+  text-wrap: balance;
+}
+
+.type-subheading {
+  font-family: var(--font-display);
+  font-size: clamp(1.625rem, 2.35vw, 2.125rem);
+  line-height: 1.22;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.type-card-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.375rem, 1.8vw, 1.75rem);
+  line-height: 1.26;
+  letter-spacing: -0.015em;
+}
+
+.type-eyebrow {
+  font-size: clamp(0.875rem, 1vw, 0.96875rem);
+  line-height: 1.4;
+  letter-spacing: 0.16em;
+  font-weight: 700;
+}
+
+.type-lead {
+  font-size: clamp(1.125rem, 1.38vw, 1.25rem);
+  line-height: 1.68;
+}
+
+.type-body {
+  font-size: clamp(1.0625rem, 1.2vw, 1.125rem);
+  line-height: 1.7;
+}
+
+.type-support {
+  font-size: clamp(0.9375rem, 1.05vw, 1.03125rem);
+  line-height: 1.6;
+}
+
+.type-btn {
+  font-size: clamp(1rem, 1.18vw, 1.125rem);
+  line-height: 1.25;
+}
+
+.type-nav {
+  font-size: clamp(0.96875rem, 1.15vw, 1.09375rem);
+  line-height: 1.25;
 }
 
 /* Primary teal typography gradient */

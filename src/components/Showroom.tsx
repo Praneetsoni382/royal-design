@@ -52,7 +52,7 @@ export function Showroom({
 
   const move = (s: number) => setOpen((i) => ((i ?? 0) + s + list.length) % list.length);
   const tab = (on: boolean) =>
-    `rounded-lg px-4 py-2 text-sm font-semibold border transition-all duration-200 cursor-pointer ${
+    `rounded-lg px-4 py-2.5 text-[15.5px] sm:text-[16px] font-semibold border transition-all duration-200 cursor-pointer ${
       on
         ? 'bg-[#079B91] text-white border-[#079B91] shadow-[0_6px_16px_rgba(7,155,145,0.24)]'
         : 'bg-white text-[#263746] border-[#E5ECEF] hover:border-[#079B91]/50 hover:text-[#079B91]'
@@ -66,24 +66,24 @@ export function Showroom({
       <div className="max-w-7xl mx-auto">
         <div className="flex flex-wrap items-end justify-between gap-4 mb-8">
           <div>
-            <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#079B91] mb-2">
+            <p className="type-eyebrow uppercase text-[#079B91] mb-2">
               Project Gallery
             </p>
-            <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-[#263746]">
+            <h2 className="type-section font-bold text-[#263746]">
               Explore our work
             </h2>
           </div>
 
           {showDirectLinks && (
-            <div className="flex flex-wrap items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2.5">
               {DOMAINS.map((x) => (
                 <Link
                   key={`view-${x.key}`}
                   to={x.to}
-                  className="group inline-flex items-center gap-1.5 rounded-lg border border-[#079B91]/25 bg-white px-3.5 py-2 text-xs font-semibold text-[#079B91] hover:bg-[#079B91] hover:text-white hover:border-[#079B91] transition-colors whitespace-nowrap shadow-sm"
+                  className="group inline-flex items-center gap-1.5 rounded-lg border border-[#079B91]/25 bg-white px-4 py-2.5 text-[15px] font-semibold text-[#079B91] hover:bg-[#079B91] hover:text-white hover:border-[#079B91] transition-colors whitespace-nowrap shadow-sm"
                 >
                   <span>View {x.title}</span>
-                  <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
+                  <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5" />
                 </Link>
               ))}
             </div>
@@ -103,7 +103,7 @@ export function Showroom({
             >
               <button
                 aria-pressed={x.key === d}
-                className="px-4 py-2.5 text-sm font-semibold whitespace-nowrap cursor-pointer"
+                className="px-4.5 py-2.5 text-[16px] sm:text-[17px] font-semibold whitespace-nowrap cursor-pointer"
                 onClick={() => (onDomain ?? setOwn)(x.key)}
               >
                 {x.title}
@@ -112,13 +112,13 @@ export function Showroom({
                 to={x.to}
                 aria-label={`Open ${x.title} page`}
                 title={`View ${x.title}`}
-                className={`group pr-3 pl-2.5 py-2.5 border-l transition-colors ${
+                className={`group pr-3.5 pl-2.5 py-2.5 border-l transition-colors ${
                   x.key === d
                     ? 'border-white/25 text-white/90 hover:text-white'
                     : 'border-[#E5ECEF] text-[#079B91] hover:text-[#087F86]'
                 }`}
               >
-                <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
+                <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5" />
               </Link>
             </div>
           ))}
@@ -152,11 +152,11 @@ export function Showroom({
                   }`}
                 />
               </div>
-              <div className="px-4 py-3 flex items-center justify-between gap-2 bg-white border-t border-[#E5ECEF]">
-                <span className="text-sm font-semibold text-[#263746] group-hover:text-[#079B91] transition-colors">
+              <div className="px-4.5 py-3.5 flex items-center justify-between gap-2 bg-white border-t border-[#E5ECEF]">
+                <span className="text-[16.5px] font-semibold text-[#263746] group-hover:text-[#079B91] transition-colors">
                   {c} #{i + 1}
                 </span>
-                <span className="text-xs font-semibold text-[#079B91]">View</span>
+                <span className="text-[15.5px] font-bold text-[#079B91]">View</span>
               </div>
             </button>
           ))}
@@ -165,11 +165,11 @@ export function Showroom({
         {limit < list.length && (
           <div className="mt-10 text-center">
             <button
-              className="btn-teal inline-flex items-center gap-2 rounded-xl px-7 py-3 text-sm font-semibold cursor-pointer"
+              className="btn-teal inline-flex items-center gap-2 rounded-xl px-7 py-3.5 type-btn font-semibold cursor-pointer"
               onClick={() => setLimit(limit + 12)}
             >
               <span>Show more designs</span>
-              <ArrowRight className="w-4 h-4" />
+              <ArrowRight className="w-4.5 h-4.5" />
             </button>
           </div>
         )}
@@ -182,14 +182,14 @@ export function Showroom({
         className="m-auto max-w-[96vw] rounded-2xl p-3 bg-white text-[#263746] shadow-2xl border border-[#E5ECEF] backdrop:bg-[#0F2730]/85"
       >
         <div className="flex items-center justify-between gap-4 pb-2.5 px-1 border-b border-[#E5ECEF] mb-3">
-          <span className="font-display font-bold text-base text-[#263746]">
+          <span className="font-display font-bold text-[19px] text-[#263746]">
             {c} — {open !== null ? `${open + 1} / ${list.length}` : ''}
           </span>
           <button
             type="button"
             onClick={() => setOpen(null)}
             aria-label="Close lightbox"
-            className="w-8 h-8 rounded-lg hover:bg-[#EFFBF9] text-[#657582] hover:text-[#263746] flex items-center justify-center cursor-pointer"
+            className="w-9 h-9 rounded-lg hover:bg-[#EFFBF9] text-[#657582] hover:text-[#263746] flex items-center justify-center cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
@@ -206,18 +206,18 @@ export function Showroom({
           <button
             type="button"
             onClick={() => move(-1)}
-            className="btn-outline-teal inline-flex items-center gap-1 rounded-lg px-4 py-2 text-sm font-semibold cursor-pointer"
+            className="btn-outline-teal inline-flex items-center gap-1.5 rounded-lg px-5 py-2.5 text-[16px] font-semibold cursor-pointer"
           >
-            <ChevronLeft className="w-4 h-4" />
+            <ChevronLeft className="w-4.5 h-4.5" />
             <span>Previous</span>
           </button>
           <button
             type="button"
             onClick={() => move(1)}
-            className="btn-teal inline-flex items-center gap-1 rounded-lg px-4 py-2 text-sm font-semibold cursor-pointer"
+            className="btn-teal inline-flex items-center gap-1.5 rounded-lg px-5 py-2.5 text-[16px] font-semibold cursor-pointer"
           >
             <span>Next</span>
-            <ChevronRight className="w-4 h-4" />
+            <ChevronRight className="w-4.5 h-4.5" />
           </button>
         </div>
       </dialog>

@@ -15,20 +15,20 @@ export const Footer: React.FC = () => {
           {/* Brand Column */}
           <div className="space-y-4">
             <BrandLogo variant="light" />
-            <p className="text-[#77D5CA] font-medium text-base">
+            <p className="text-[#77D5CA] font-semibold text-[18px] leading-snug">
               {STUDIO_CONFIG.tagline}
             </p>
-            <p className="text-sm text-white/72 leading-relaxed">
+            <p className="text-[15.5px] text-white/80 leading-relaxed">
               Modern residential architecture, elevation design, interior spaces, and functional floor planning shaped around your plot.
             </p>
           </div>
 
           {/* Quick Links */}
           <div>
-            <h3 className="text-xs font-bold uppercase tracking-[0.18em] text-[#77D5CA] mb-4">
+            <h3 className="text-[15.5px] font-bold uppercase tracking-[0.14em] text-[#77D5CA] mb-4">
               Explore
             </h3>
-            <ul className="space-y-2.5 text-sm">
+            <ul className="space-y-3 text-[16px]">
               {[
                 { to: '/', label: 'Home' },
                 { to: '/about', label: 'About Studio' },
@@ -41,7 +41,7 @@ export const Footer: React.FC = () => {
                 <li key={link.to}>
                   <Link
                     to={link.to}
-                    className="text-white/78 hover:text-[#77D5CA] transition-colors"
+                    className="text-white/85 hover:text-[#77D5CA] transition-colors"
                   >
                     {link.label}
                   </Link>
@@ -52,15 +52,15 @@ export const Footer: React.FC = () => {
 
           {/* Services */}
           <div>
-            <h3 className="text-xs font-bold uppercase tracking-[0.18em] text-[#77D5CA] mb-4">
+            <h3 className="text-[15.5px] font-bold uppercase tracking-[0.14em] text-[#77D5CA] mb-4">
               Our Services
             </h3>
-            <ul className="space-y-2.5 text-sm">
+            <ul className="space-y-3 text-[16px]">
               {SERVICES.slice(0, 6).map((service) => (
                 <li key={service.slug}>
                   <Link
                     to={service.galleryRoute}
-                    className="text-white/78 hover:text-[#77D5CA] transition-colors"
+                    className="text-white/85 hover:text-[#77D5CA] transition-colors"
                   >
                     {service.shortTitle}
                   </Link>
@@ -79,13 +79,13 @@ export const Footer: React.FC = () => {
 
           {/* Contact Us */}
           <div>
-            <h3 className="text-xs font-bold uppercase tracking-[0.18em] text-[#77D5CA] mb-4">
+            <h3 className="text-[15.5px] font-bold uppercase tracking-[0.14em] text-[#77D5CA] mb-4">
               Contact Us
             </h3>
-            <ul className="space-y-3 text-sm text-white/82">
+            <ul className="space-y-3.5 text-[16px] text-white/88">
               {STUDIO_CONFIG.phone.trim() && (
                 <li className="flex items-start gap-2.5">
-                  <Phone className="w-4 h-4 text-[#35B9AD] mt-0.5 shrink-0" />
+                  <Phone className="w-4.5 h-4.5 text-[#35B9AD] mt-1 shrink-0" />
                   <a
                     href={`tel:${STUDIO_CONFIG.phone.replace(/\s+/g, '')}`}
                     className="hover:text-[#77D5CA] transition-colors"
@@ -96,7 +96,7 @@ export const Footer: React.FC = () => {
               )}
               {STUDIO_CONFIG.email.trim() && (
                 <li className="flex items-start gap-2.5">
-                  <Mail className="w-4 h-4 text-[#35B9AD] mt-0.5 shrink-0" />
+                  <Mail className="w-4.5 h-4.5 text-[#35B9AD] mt-1 shrink-0" />
                   <a
                     href={`mailto:${STUDIO_CONFIG.email}`}
                     className="hover:text-[#77D5CA] break-all transition-colors"
@@ -107,8 +107,8 @@ export const Footer: React.FC = () => {
               )}
               {STUDIO_CONFIG.addressLines.length > 0 && (
                 <li className="flex items-start gap-2.5">
-                  <MapPin className="w-4 h-4 text-[#35B9AD] mt-0.5 shrink-0" />
-                  <span>{STUDIO_CONFIG.addressLines.join(', ')}</span>
+                  <MapPin className="w-4.5 h-4.5 text-[#35B9AD] mt-1 shrink-0" />
+                  <span className="leading-relaxed">{STUDIO_CONFIG.addressLines.join(', ')}</span>
                 </li>
               )}
             </ul>
@@ -122,10 +122,10 @@ export const Footer: React.FC = () => {
                       href={s.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-white/20 text-xs text-[#D6F4EF] hover:bg-[#079B91] hover:border-[#079B91] transition-colors"
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-white/20 text-[15px] text-[#D6F4EF] hover:bg-[#079B91] hover:border-[#079B91] transition-colors"
                     >
                       <span>{s.label}</span>
-                      <ExternalLink className="w-3 h-3" />
+                      <ExternalLink className="w-3.5 h-3.5" />
                     </a>
                   ))}
                 </div>
@@ -134,7 +134,7 @@ export const Footer: React.FC = () => {
           </div>
         </div>
 
-        <div className="mt-12 pt-6 border-t border-white/12 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-white/60">
+        <div className="mt-12 pt-6 border-t border-white/12 flex flex-col sm:flex-row items-center justify-between gap-3 text-[15px] text-white/75">
           <p>&copy; {new Date().getFullYear()} {STUDIO_CONFIG.brandName}. All rights reserved.</p>
           <p className="text-center sm:text-right">
             Architectural &amp; Interior Design Studio — Indore, India

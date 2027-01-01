@@ -79,13 +79,13 @@ export function HomePage() {
             transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
             className="max-w-3xl"
           >
-            <p className="hero-kicker-flash inline-block text-xs sm:text-[13.5px] font-bold uppercase tracking-[0.24em] mb-4">
+            <p className="hero-kicker-flash type-eyebrow inline-block uppercase mb-4">
               Royal House Design Studio
             </p>
-            <h1 className="hero-headline-flash font-display text-4xl sm:text-6xl lg:text-[72px] font-extrabold leading-[1.04] tracking-[-0.03em] text-balance">
+            <h1 className="hero-headline-flash type-hero font-extrabold">
               Your dream home, our masterpiece
             </h1>
-            <p className="mt-5 text-base sm:text-lg text-white/92 max-w-xl leading-relaxed drop-shadow-[0_2px_12px_rgba(0,0,0,0.35)]">
+            <p className="mt-6 type-lead text-white/95 max-w-2xl drop-shadow-[0_2px_12px_rgba(0,0,0,0.35)]">
               Architecture, elevations and floor planning, designed around your plot and the way you live.
             </p>
 
@@ -93,17 +93,17 @@ export function HomePage() {
               <button
                 type="button"
                 onClick={() => go('showroom')}
-                className="btn-teal-flash btn-shine group inline-flex items-center gap-2.5 rounded-xl px-8 py-4 text-sm sm:text-[15.5px] font-bold cursor-pointer"
+                className="btn-teal-flash btn-shine group inline-flex items-center gap-2.5 rounded-xl px-8 py-4 text-[17px] sm:text-[18.5px] font-bold cursor-pointer"
               >
                 <span>Explore our work</span>
-                <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1.5" />
+                <ArrowRight className="w-5 h-5 transition-transform duration-300 group-hover:translate-x-1.5" />
               </button>
               <Link
                 to="/contact"
-                className="btn-white-flash btn-shine group inline-flex items-center gap-2 rounded-xl px-8 py-4 text-sm sm:text-[15.5px] font-bold"
+                className="btn-white-flash btn-shine group inline-flex items-center gap-2 rounded-xl px-8 py-4 text-[17px] sm:text-[18.5px] font-bold"
               >
                 <span>Book Consultation</span>
-                <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
+                <ArrowRight className="w-5 h-5 transition-transform duration-300 group-hover:translate-x-1.5" />
               </Link>
             </div>
           </motion.div>
@@ -118,7 +118,7 @@ export function HomePage() {
             {DOMAINS.map((x) => (
               <div
                 key={x.key}
-                className="group flex items-center justify-between gap-4 p-6 transition-all duration-300 hover:bg-[#EFFBF9]/80"
+                className="group flex flex-wrap lg:flex-nowrap items-center justify-between gap-4 p-6 transition-all duration-300 hover:bg-[#EFFBF9]/80"
               >
                 <button
                   type="button"
@@ -126,20 +126,20 @@ export function HomePage() {
                   className="text-left flex-1 min-w-0 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#079B91] rounded"
                 >
                   <span className="block w-8 h-1 rounded-full bg-[#079B91] mb-3 transition-all duration-300 group-hover:w-14" />
-                  <span className="font-display font-bold text-xl text-[#263746] group-hover:text-[#079B91] transition-colors block">
+                  <span className="type-card-title font-bold text-[#263746] group-hover:text-[#079B91] transition-colors block">
                     {x.title}
                   </span>
-                  <span className="text-sm text-[#657582] block mt-1 leading-snug">
+                  <span className="text-[15.5px] text-[#657582] block mt-1.5 leading-snug">
                     {x.text}
                   </span>
                 </button>
                 <Link
                   to={x.to}
                   aria-label={`View ${x.title}`}
-                  className="btn-shine group/btn shrink-0 inline-flex items-center gap-1.5 rounded-xl bg-[#079B91] px-4 py-2.5 text-xs font-bold text-white shadow-[0_6px_16px_rgba(7,155,145,0.28)] hover:bg-[#087F86] transition-all duration-300 whitespace-nowrap"
+                  className="btn-shine group/btn shrink-0 inline-flex items-center gap-1.5 rounded-xl bg-[#079B91] px-4 py-2.5 text-[15.5px] font-bold text-white shadow-[0_6px_16px_rgba(7,155,145,0.28)] hover:bg-[#087F86] transition-all duration-300 whitespace-nowrap"
                 >
                   <span>View</span>
-                  <ArrowRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover/btn:translate-x-1" />
+                  <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover/btn:translate-x-1" />
                 </Link>
               </div>
             ))}
@@ -151,16 +151,16 @@ export function HomePage() {
       <section className="aqua-section py-16 sm:py-20 px-4 sm:px-6 lg:px-8 border-y border-[#E5ECEF]">
         <div className="max-w-7xl mx-auto grid gap-10 lg:grid-cols-12 items-center">
           <Reveal className="lg:col-span-5">
-            <h2 className="font-display text-3xl sm:text-4xl font-bold text-[#079B91] leading-[1.15]">
+            <h2 className="type-section font-bold text-[#079B91]">
               Designing homes with character, comfort and lasting beauty
             </h2>
-            <p className="mt-4 text-[15px] text-[#657582] leading-relaxed">
+            <p className="mt-5 type-body text-[#657582]">
               From smart space-planned floor layouts to contemporary front elevations and refined interiors, Royal House Design delivers cohesive architectural solutions tailored to your lifestyle, plot orientation, and climate.
             </p>
-            <ul className="mt-6 space-y-3">
+            <ul className="mt-6 space-y-3.5">
               {PILLARS.map((item) => (
-                <li key={item} className="flex items-start gap-3 text-sm font-medium text-[#263746]">
-                  <span className="mt-0.5 w-5 h-5 rounded-full bg-[#079B91]/12 text-[#079B91] flex items-center justify-center shrink-0">
+                <li key={item} className="flex items-start gap-3 text-[16px] sm:text-[17px] font-medium text-[#263746] leading-snug">
+                  <span className="mt-0.5 w-5.5 h-5.5 rounded-full bg-[#079B91]/12 text-[#079B91] flex items-center justify-center shrink-0">
                     <Check className="w-3.5 h-3.5" strokeWidth={2.5} />
                   </span>
                   <span>{item}</span>
@@ -170,14 +170,14 @@ export function HomePage() {
             <div className="mt-8 flex flex-wrap gap-3">
               <Link
                 to="/services"
-                className="btn-teal inline-flex items-center gap-2 rounded-xl px-6 py-3 text-sm font-semibold"
+                className="btn-teal inline-flex items-center gap-2 rounded-xl px-6 py-3.5 type-btn font-semibold"
               >
                 <span>Our Services</span>
-                <ArrowRight className="w-4 h-4" />
+                <ArrowRight className="w-4.5 h-4.5" />
               </Link>
               <Link
                 to="/about"
-                className="btn-outline-teal inline-flex items-center gap-2 rounded-xl px-6 py-3 text-sm font-semibold"
+                className="btn-outline-teal inline-flex items-center gap-2 rounded-xl px-6 py-3.5 type-btn font-semibold"
               >
                 <span>About Studio</span>
               </Link>
@@ -208,18 +208,18 @@ export function HomePage() {
                   />
                   <div className="absolute inset-x-0 bottom-0 p-5 pt-20 bg-gradient-to-t from-[#0F2730]/92 via-[#0F2730]/55 to-transparent flex items-end justify-between gap-3 pointer-events-none">
                     <div>
-                      <span className="font-display font-bold text-2xl text-white block">
+                      <span className="type-subheading font-bold text-white block">
                         {x.title}
                       </span>
-                      <span className="text-xs text-white/80 block mt-0.5">{x.text}</span>
+                      <span className="text-[15px] text-white/88 block mt-1 leading-snug">{x.text}</span>
                     </div>
                     <Link
                       to={x.to}
                       aria-label={`View ${x.title}`}
-                      className="pointer-events-auto shrink-0 inline-flex items-center gap-1 rounded-lg bg-[#079B91] hover:bg-[#087F86] px-3 py-2 text-xs font-semibold text-white transition-colors whitespace-nowrap shadow-md"
+                      className="pointer-events-auto shrink-0 inline-flex items-center gap-1.5 rounded-lg bg-[#079B91] hover:bg-[#087F86] px-4 py-2 text-[15.5px] font-semibold text-white transition-colors whitespace-nowrap shadow-md"
                     >
                       <span>View</span>
-                      <ArrowRight className="w-3.5 h-3.5" />
+                      <ArrowRight className="w-4 h-4" />
                     </Link>
                   </div>
                 </div>
@@ -234,19 +234,19 @@ export function HomePage() {
         <div className="max-w-7xl mx-auto">
           <Reveal className="flex flex-wrap items-end justify-between gap-4 mb-10">
             <div>
-              <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#079B91] mb-2">
+              <p className="type-eyebrow uppercase text-[#079B91] mb-2">
                 Architectural Typologies
               </p>
-              <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-[#263746]">
+              <h2 className="type-section font-bold text-[#263746]">
                 Spaces with a distinct sense of place
               </h2>
             </div>
             <Link
               to="/projects"
-              className="inline-flex items-center gap-1.5 text-sm font-bold text-[#079B91] hover:text-[#087F86] transition-colors"
+              className="inline-flex items-center gap-1.5 text-[16.5px] sm:text-[17.5px] font-bold text-[#079B91] hover:text-[#087F86] transition-colors"
             >
               <span>View full portfolio</span>
-              <ArrowRight className="w-4 h-4" />
+              <ArrowRight className="w-4.5 h-4.5" />
             </Link>
           </Reveal>
 
@@ -266,10 +266,10 @@ export function HomePage() {
                   />
                 </div>
                 <div className="p-5 flex-1">
-                  <h3 className="font-display font-bold text-xl text-[#263746] group-hover:text-[#079B91] transition-colors">
+                  <h3 className="type-card-title font-bold text-[#263746] group-hover:text-[#079B91] transition-colors">
                     {t}
                   </h3>
-                  <p className="text-sm text-[#657582] mt-1.5 leading-relaxed">{text}</p>
+                  <p className="text-[16px] text-[#657582] mt-2 leading-relaxed">{text}</p>
                 </div>
               </article>
             ))}
@@ -289,10 +289,10 @@ export function HomePage() {
       <section id="consult" className="aqua-section border-t border-[#E5ECEF] py-16 sm:py-20 px-4 sm:px-6 lg:px-8">
         <div className="max-w-5xl mx-auto">
           <div className="text-center max-w-2xl mx-auto mb-10">
-            <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#079B91] mb-2">
+            <p className="type-eyebrow uppercase text-[#079B91] mb-2">
               Start Your Project
             </p>
-            <h2 className="font-display text-3xl sm:text-5xl font-bold text-[#263746]">
+            <h2 className="type-section font-bold text-[#263746]">
               Get in touch with us
             </h2>
           </div>

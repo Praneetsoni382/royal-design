@@ -16,14 +16,14 @@ export const AboutPage: React.FC = () => {
       {/* Page Hero */}
       <section className="py-14 sm:py-20 bg-[#EFFBF9] border-b border-[#E5ECEF]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#079B91] mb-3">
+          <p className="type-eyebrow uppercase text-[#079B91] mb-3">
             About Royal House Design
           </p>
-          <h1 className="font-display text-4xl sm:text-6xl font-bold text-[#263746] max-w-3xl leading-[1.08]">
+          <h1 className="type-page-hero font-extrabold text-[#263746] max-w-4xl">
             Calm Architecture.
             <span className="block teal-gradient-text mt-1">Honest Design Practice.</span>
           </h1>
-          <p className="mt-5 text-base text-[#657582] max-w-2xl leading-relaxed">
+          <p className="mt-5 type-lead text-[#657582] max-w-3xl">
             Royal House Design is a contemporary architectural, residential, elevation, floor-planning, and interior design studio focused on spaces that balance elegance, daylight, proportion, and practical living.
           </p>
         </div>
@@ -33,10 +33,10 @@ export const AboutPage: React.FC = () => {
       <section className="py-16 sm:py-20 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           <Reveal className="lg:col-span-6">
-            <h2 className="font-display text-3xl sm:text-5xl font-bold text-[#263746] leading-tight">
+            <h2 className="type-section font-bold text-[#263746]">
               Every Space Has a Story. Let&apos;s Design Yours.
             </h2>
-            <p className="mt-4 text-sm sm:text-base text-[#657582] leading-relaxed">
+            <p className="mt-5 type-body text-[#657582]">
               Rather than forcing every plot into the same formula, our design language adapts across Modern, Ultra Modern, Classic, Traditional, and Kerala Pattern vocabularies—shaped by site climate, family routine, and aesthetic aspiration.
             </p>
             <div className="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-4">
@@ -49,8 +49,8 @@ export const AboutPage: React.FC = () => {
                   <span className="w-10 h-10 rounded-xl bg-[#EFFBF9] text-[#079B91] flex items-center justify-center mb-3">
                     <Icon className="w-5 h-5" />
                   </span>
-                  <h3 className="font-display text-lg font-bold text-[#263746]">{label}</h3>
-                  <p className="text-xs text-[#657582] mt-1 leading-relaxed">{text}</p>
+                  <h3 className="type-card-title font-bold text-[#263746]">{label}</h3>
+                  <p className="text-[15.5px] text-[#657582] mt-1.5 leading-relaxed">{text}</p>
                 </div>
               ))}
             </div>
@@ -73,11 +73,11 @@ export const AboutPage: React.FC = () => {
       {/* Principles Band */}
       <section className="py-16 sm:py-20 bg-[#EFFBF9] border-t border-[#E5ECEF]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
-          <div className="max-w-2xl">
-            <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#079B91] mb-2">
+          <div className="max-w-3xl">
+            <p className="type-eyebrow uppercase text-[#079B91] mb-2">
               Why Choose Us
             </p>
-            <h2 className="font-display text-3xl sm:text-4xl font-bold text-[#263746]">
+            <h2 className="type-section font-bold text-[#263746]">
               Design Discipline Built Around You
             </h2>
           </div>
@@ -86,8 +86,8 @@ export const AboutPage: React.FC = () => {
             {STUDIO_BENEFITS.map((b) => (
               <div key={b.id} className="arch-card rounded-2xl p-6">
                 <span className="block w-8 h-1 rounded-full bg-[#079B91] mb-4" />
-                <h3 className="font-display text-xl font-bold text-[#263746]">{b.title}</h3>
-                <p className="mt-2 text-sm text-[#657582] leading-relaxed">{b.description}</p>
+                <h3 className="type-card-title font-bold text-[#263746]">{b.title}</h3>
+                <p className="mt-2.5 text-[16.5px] text-[#657582] leading-relaxed">{b.description}</p>
               </div>
             ))}
           </div>
@@ -95,14 +95,14 @@ export const AboutPage: React.FC = () => {
           <div className="flex flex-wrap gap-3 pt-2">
             <Link
               to="/services"
-              className="btn-teal inline-flex items-center gap-2 px-6 py-3.5 rounded-xl text-sm font-semibold"
+              className="btn-teal inline-flex items-center gap-2 px-7 py-3.5 rounded-xl type-btn font-semibold"
             >
               <span>Explore Our Services</span>
-              <ArrowRight className="w-4 h-4" />
+              <ArrowRight className="w-4.5 h-4.5" />
             </Link>
             <Link
               to="/contact"
-              className="btn-outline-teal inline-flex items-center gap-2 px-6 py-3.5 rounded-xl text-sm font-semibold"
+              className="btn-outline-teal inline-flex items-center gap-2 px-7 py-3.5 rounded-xl type-btn font-semibold"
             >
               <span>Start a Conversation</span>
             </Link>

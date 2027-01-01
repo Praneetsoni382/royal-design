@@ -30,7 +30,7 @@ export const PWABanner: React.FC<PWABannerProps> = ({
             animate={{ y: 0, opacity: 1 }}
             exit={{ y: -48, opacity: 0 }}
             role="status"
-            className="bg-[#0F2730] text-white px-4 py-2 text-xs sm:text-sm flex items-center justify-center gap-2 z-50"
+            className="bg-[#0F2730] text-white px-4 py-2.5 text-[15px] flex items-center justify-center gap-2 z-50"
           >
             <WifiOff className="w-4 h-4 text-[#77D5CA] shrink-0" />
             <span>You are offline. Cached pages remain browsable; network features pause until reconnected.</span>
@@ -54,25 +54,25 @@ export const PWABanner: React.FC<PWABannerProps> = ({
                 className="w-11 h-11 rounded-xl shrink-0"
               />
               <div className="flex-1 min-w-0">
-                <p className="font-display font-bold text-sm text-[#263746] leading-tight">
+                <p className="font-display font-bold text-[17px] text-[#263746] leading-tight">
                   Install Royal House Design
                 </p>
-                <p className="text-xs text-[#657582] mt-0.5 leading-snug">
+                <p className="text-[15px] text-[#657582] mt-1 leading-snug">
                   Add to your home screen for fast showroom &amp; offline access.
                 </p>
-                <div className="flex items-center gap-2 mt-3">
+                <div className="flex items-center gap-2.5 mt-3">
                   <button
                     type="button"
                     onClick={onInstall}
-                    className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-semibold btn-teal cursor-pointer"
+                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-[15px] font-semibold btn-teal cursor-pointer"
                   >
-                    <Download className="w-3.5 h-3.5" />
+                    <Download className="w-4 h-4" />
                     <span>Install App</span>
                   </button>
                   <button
                     type="button"
                     onClick={onDismissBanner}
-                    className="text-xs text-[#657582] hover:text-[#263746] px-2 py-1 cursor-pointer"
+                    className="text-[15px] font-medium text-[#657582] hover:text-[#263746] px-2 py-1 cursor-pointer"
                   >
                     Not now
                   </button>
@@ -111,7 +111,7 @@ export const PWABanner: React.FC<PWABannerProps> = ({
               className="w-full max-w-md rounded-2xl bg-white border border-[#E5ECEF] p-6 text-[#263746] shadow-2xl"
             >
               <div className="flex items-start justify-between gap-4 mb-3">
-                <h2 id="ios-install-title" className="font-display font-bold text-2xl text-[#263746]">
+                <h2 id="ios-install-title" className="type-subheading font-bold text-[#263746]">
                   Add to Home Screen
                 </h2>
                 <button
@@ -123,13 +123,13 @@ export const PWABanner: React.FC<PWABannerProps> = ({
                   <X className="w-5 h-5" />
                 </button>
               </div>
-              <p className="text-sm text-[#657582] leading-relaxed mb-4">
+              <p className="text-[16.5px] text-[#657582] leading-relaxed mb-4">
                 To install Royal House Design on iPhone or iPad Safari:
               </p>
-              <ol className="space-y-3 text-sm text-[#263746] list-decimal list-inside">
+              <ol className="space-y-3 text-[16px] text-[#263746] list-decimal list-inside">
                 <li className="flex items-center gap-2">
                   <span>Tap the <strong>Share</strong> icon</span>
-                  <Share className="w-4 h-4 text-[#079B91]" />
+                  <Share className="w-4.5 h-4.5 text-[#079B91]" />
                   <span>in Safari&apos;s toolbar.</span>
                 </li>
                 <li>Scroll down and tap <strong>Add to Home Screen</strong>.</li>
@@ -138,7 +138,7 @@ export const PWABanner: React.FC<PWABannerProps> = ({
               <button
                 type="button"
                 onClick={onDismissIOSGuide}
-                className="mt-6 w-full py-2.5 rounded-lg text-sm font-semibold btn-teal cursor-pointer"
+                className="mt-6 w-full py-3 rounded-lg text-[16.5px] font-semibold btn-teal cursor-pointer"
               >
                 Got It
               </button>

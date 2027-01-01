@@ -63,13 +63,13 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
       </svg>
       <span className="flex flex-col leading-none">
         <span
-          className={`font-display text-[15px] sm:text-[17px] font-bold tracking-[0.12em] uppercase whitespace-nowrap ${titleClass}`}
+          className={`font-display text-[17px] sm:text-[19px] font-bold tracking-[0.11em] uppercase whitespace-nowrap ${titleClass}`}
         >
           Royal House
         </span>
         {!compact && (
           <span
-            className={`text-[9.5px] sm:text-[10.5px] font-semibold tracking-[0.3em] uppercase mt-0.5 whitespace-nowrap ${subClass}`}
+            className={`text-[11px] sm:text-[12px] font-semibold tracking-[0.26em] uppercase mt-0.5 whitespace-nowrap ${subClass}`}
           >
             Design
           </span>

@@ -18,22 +18,22 @@ export function ServiceDetailPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <Link
             to="/services"
-            className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#079B91] hover:text-[#087F86] transition-colors"
+            className="inline-flex items-center gap-2 text-[16px] font-semibold text-[#079B91] hover:text-[#087F86] transition-colors"
           >
-            <ArrowLeft className="w-4 h-4" />
+            <ArrowLeft className="w-4.5 h-4.5" />
             <span>Back to services</span>
           </Link>
-          <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold text-[#263746] mt-4">
+          <h1 className="type-page-hero font-extrabold text-[#263746] mt-4">
             {s.title}
           </h1>
-          <p className="max-w-2xl mt-3 text-base text-[#657582] leading-relaxed">{s.summary}</p>
-          <ul className="grid sm:grid-cols-2 lg:grid-cols-3 gap-2.5 mt-6">
+          <p className="max-w-3xl mt-4 type-lead text-[#657582]">{s.summary}</p>
+          <ul className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3 mt-7">
             {s.deliverables.map((d) => (
               <li
                 key={d}
-                className="flex items-start gap-2.5 text-sm font-medium text-[#263746] bg-white border border-[#E5ECEF] rounded-xl px-4 py-3"
+                className="flex items-start gap-2.5 text-[16px] font-medium text-[#263746] bg-white border border-[#E5ECEF] rounded-xl px-4 py-3.5 leading-snug"
               >
-                <Check className="w-4 h-4 text-[#079B91] mt-0.5 shrink-0" />
+                <Check className="w-4.5 h-4.5 text-[#079B91] mt-0.5 shrink-0" />
                 <span>{d}</span>
               </li>
             ))}
@@ -96,7 +96,7 @@ export function ServiceDetailPage() {
         )}
 
         <div className="mt-16">
-          <h2 className="font-display text-3xl sm:text-4xl font-bold text-[#263746] mb-6">
+          <h2 className="type-section font-bold text-[#263746] mb-6">
             Discuss your project
           </h2>
           <ConsultationForm defaultProjectType={s.title} />

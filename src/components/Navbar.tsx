@@ -49,8 +49,8 @@ export const Navbar: React.FC<NavbarProps> = ({ canInstall, onInstallClick }) =>
     <header className="sticky top-0 z-50 w-full">
       {/* Slim dark utility bar matching architectural studio reference */}
       {(STUDIO_CONFIG.email.trim() || STUDIO_CONFIG.phone.trim()) && (
-        <div className="hidden sm:block bg-[#0F2730] text-white/90 text-[12px] border-b border-white/10">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-8 flex items-center justify-between gap-4">
+        <div className="hidden sm:block bg-[#0F2730] text-white/95 text-[14px] sm:text-[14.5px] border-b border-white/10">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 min-h-9 py-1.5 flex items-center justify-between gap-4">
             <div className="flex items-center gap-4 min-w-0">
               {STUDIO_CONFIG.email.trim() && (
                 <a
@@ -105,17 +105,17 @@ export const Navbar: React.FC<NavbarProps> = ({ canInstall, onInstallClick }) =>
           </Link>
 
           {/* Desktop navigation */}
-          <nav aria-label="Primary Navigation" className="hidden lg:flex items-center gap-1 xl:gap-1.5">
+          <nav aria-label="Primary Navigation" className="hidden lg:flex items-center gap-0.5 xl:gap-1">
             {NAV_LINKS.map((item) => (
               <NavLink
                 key={item.to}
                 to={item.to}
                 end={item.to === '/'}
                 className={({ isActive }) =>
-                  `nav-link-underline px-3 py-2 text-[13.5px] font-semibold tracking-wide transition-all duration-200 rounded-lg whitespace-nowrap shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/80 ${
+                  `nav-link-underline px-2 xl:px-2.5 py-2 text-[15.5px] xl:text-[16.5px] 2xl:text-[17px] font-semibold tracking-[0.01em] transition-all duration-200 rounded-lg whitespace-nowrap shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/80 ${
                     isActive
                       ? 'bg-[#066968]/75 text-white shadow-inner'
-                      : 'text-white/92 hover:text-white hover:bg-white/12 hover:-translate-y-[1px]'
+                      : 'text-white/95 hover:text-white hover:bg-white/12 hover:-translate-y-[1px]'
                   }`
                 }
               >
@@ -129,19 +129,19 @@ export const Navbar: React.FC<NavbarProps> = ({ canInstall, onInstallClick }) =>
               <button
                 type="button"
                 onClick={onInstallClick}
-                className="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-white/40 text-white text-xs font-semibold hover:bg-white/15 transition-colors whitespace-nowrap cursor-pointer"
+                className="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-white/40 text-white text-[15px] font-semibold hover:bg-white/15 transition-colors whitespace-nowrap cursor-pointer"
                 aria-label="Install Royal House Design App"
               >
-                <Download className="w-3.5 h-3.5" />
+                <Download className="w-4 h-4" />
                 <span>Install</span>
               </button>
             )}
 
             <Link
               to="/contact"
-              className="btn-white-flash btn-shine group hidden sm:inline-flex items-center gap-1.5 px-4 sm:px-5 py-2.5 rounded-xl text-[13px] font-bold whitespace-nowrap"
+              className="btn-white-flash btn-shine group hidden sm:inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-xl text-[16px] font-bold whitespace-nowrap"
             >
-              <Phone className="w-3.5 h-3.5 transition-transform duration-300 group-hover:rotate-12" />
+              <Phone className="w-4 h-4 transition-transform duration-300 group-hover:rotate-12" />
               <span>Let&apos;s Talk</span>
             </Link>
 
@@ -179,7 +179,7 @@ export const Navbar: React.FC<NavbarProps> = ({ canInstall, onInstallClick }) =>
                   to={item.to}
                   end={item.to === '/'}
                   className={({ isActive }) =>
-                    `px-4 py-3 rounded-xl text-[15px] font-semibold transition-colors ${
+                    `px-4 py-3 rounded-xl text-[17px] font-semibold transition-colors ${
                       isActive
                         ? 'bg-[#EFFBF9] text-[#079B91]'
                         : 'text-[#263746] hover:bg-[#EFFBF9]/70 hover:text-[#079B91]'
@@ -192,7 +192,7 @@ export const Navbar: React.FC<NavbarProps> = ({ canInstall, onInstallClick }) =>
               <NavLink
                 to="/preview-360"
                 className={({ isActive }) =>
-                  `px-4 py-3 rounded-xl text-[15px] font-semibold transition-colors ${
+                  `px-4 py-3 rounded-xl text-[17px] font-semibold transition-colors ${
                     isActive
                       ? 'bg-[#EFFBF9] text-[#079B91]'
                       : 'text-[#263746] hover:bg-[#EFFBF9]/70 hover:text-[#079B91]'
@@ -205,7 +205,7 @@ export const Navbar: React.FC<NavbarProps> = ({ canInstall, onInstallClick }) =>
               <div className="pt-3 mt-2 border-t border-[#E5ECEF] flex flex-wrap gap-2.5">
                 <Link
                   to="/contact"
-                  className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-sm font-semibold btn-teal"
+                  className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-3.5 rounded-xl text-[16px] font-semibold btn-teal"
                 >
                   <span>Start Your Project</span>
                   <ArrowRight className="w-4 h-4" />
@@ -213,7 +213,7 @@ export const Navbar: React.FC<NavbarProps> = ({ canInstall, onInstallClick }) =>
                 {STUDIO_CONFIG.phone.trim() && (
                   <a
                     href={`tel:${STUDIO_CONFIG.phone.replace(/\s+/g, '')}`}
-                    className="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-sm font-semibold btn-outline-teal"
+                    className="inline-flex items-center justify-center gap-2 px-4 py-3.5 rounded-xl text-[16px] font-semibold btn-outline-teal"
                   >
                     <Phone className="w-4 h-4" />
                     <span>Call Us</span>
@@ -223,7 +223,7 @@ export const Navbar: React.FC<NavbarProps> = ({ canInstall, onInstallClick }) =>
                   <button
                     type="button"
                     onClick={onInstallClick}
-                    className="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl border border-[#E5ECEF] text-[#263746] text-sm font-medium cursor-pointer"
+                    className="inline-flex items-center justify-center gap-2 px-4 py-3.5 rounded-xl border border-[#E5ECEF] text-[#263746] text-[16px] font-semibold cursor-pointer"
                   >
                     <Download className="w-4 h-4" />
                     <span>Install</span>

@@ -151,7 +151,7 @@ export const ConsultationForm: React.FC<ConsultationFormProps> = ({
   const whatsappUrl = preparedMessage ? buildWhatsAppUrl(preparedMessage) : null;
 
   const inputBase =
-    'w-full rounded-xl bg-[#F8FCFB] border border-[#E5ECEF] px-4 py-3 text-sm text-[#263746] placeholder:text-[#8796A2] focus:outline-none focus:bg-white focus:border-[#079B91] focus:ring-2 focus:ring-[#079B91]/18 transition-colors';
+    'w-full rounded-xl bg-[#F8FCFB] border border-[#E5ECEF] px-4 py-3.5 text-[16px] text-[#263746] placeholder:text-[#8796A2] focus:outline-none focus:bg-white focus:border-[#079B91] focus:ring-2 focus:ring-[#079B91]/18 transition-colors';
 
   const errorInput = 'border-red-500 focus:border-red-500 focus:ring-red-500/20';
 
@@ -163,13 +163,13 @@ export const ConsultationForm: React.FC<ConsultationFormProps> = ({
       }`}
     >
       <div className="mb-7">
-        <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#079B91] mb-2">
+        <p className="type-eyebrow uppercase text-[#079B91] mb-2">
           Start a Consultation
         </p>
-        <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#263746] leading-tight">
+        <h2 className="type-subheading font-bold text-[#263746]">
           Your Dream Space Starts With One Conversation.
         </h2>
-        <p className="mt-2 text-sm text-[#657582] max-w-2xl leading-relaxed">
+        <p className="mt-2.5 type-body text-[#657582] max-w-3xl">
           Share your initial requirements to prepare a structured architectural brief and send it straight to our design team.
         </p>
       </div>
@@ -177,7 +177,7 @@ export const ConsultationForm: React.FC<ConsultationFormProps> = ({
       <form onSubmit={handleSubmit} noValidate className="space-y-5">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
           <div>
-            <label htmlFor="cf-name" className="block text-xs font-bold text-[#263746] mb-1.5">
+            <label htmlFor="cf-name" className="block text-[15.5px] font-bold text-[#263746] mb-1.5">
               Full Name <span className="text-[#079B91]">*</span>
             </label>
             <input
@@ -192,14 +192,14 @@ export const ConsultationForm: React.FC<ConsultationFormProps> = ({
               className={`${inputBase} ${errors.name ? errorInput : ''}`}
             />
             {errors.name && (
-              <p id="cf-name-err" role="alert" className="mt-1 text-xs text-red-600">
+              <p id="cf-name-err" role="alert" className="mt-1.5 text-[14.5px] text-red-600 font-medium">
                 {errors.name}
               </p>
             )}
           </div>
 
           <div>
-            <label htmlFor="cf-phone" className="block text-xs font-bold text-[#263746] mb-1.5">
+            <label htmlFor="cf-phone" className="block text-[15.5px] font-bold text-[#263746] mb-1.5">
               Phone Number <span className="text-[#079B91]">*</span>
             </label>
             <input
@@ -214,14 +214,14 @@ export const ConsultationForm: React.FC<ConsultationFormProps> = ({
               className={`${inputBase} ${errors.phone ? errorInput : ''}`}
             />
             {errors.phone && (
-              <p id="cf-phone-err" role="alert" className="mt-1 text-xs text-red-600">
+              <p id="cf-phone-err" role="alert" className="mt-1.5 text-[14.5px] text-red-600 font-medium">
                 {errors.phone}
               </p>
             )}
           </div>
 
           <div>
-            <label htmlFor="cf-email" className="block text-xs font-bold text-[#263746] mb-1.5">
+            <label htmlFor="cf-email" className="block text-[15.5px] font-bold text-[#263746] mb-1.5">
               Email Address <span className="text-[#079B91]">*</span>
             </label>
             <input
@@ -236,14 +236,14 @@ export const ConsultationForm: React.FC<ConsultationFormProps> = ({
               className={`${inputBase} ${errors.email ? errorInput : ''}`}
             />
             {errors.email && (
-              <p id="cf-email-err" role="alert" className="mt-1 text-xs text-red-600">
+              <p id="cf-email-err" role="alert" className="mt-1.5 text-[14.5px] text-red-600 font-medium">
                 {errors.email}
               </p>
             )}
           </div>
 
           <div>
-            <label htmlFor="cf-type" className="block text-xs font-bold text-[#263746] mb-1.5">
+            <label htmlFor="cf-type" className="block text-[15.5px] font-bold text-[#263746] mb-1.5">
               Project Type
             </label>
             <select
@@ -262,7 +262,7 @@ export const ConsultationForm: React.FC<ConsultationFormProps> = ({
           </div>
 
           <div>
-            <label htmlFor="cf-plot" className="block text-xs font-bold text-[#263746] mb-1.5">
+            <label htmlFor="cf-plot" className="block text-[15.5px] font-bold text-[#263746] mb-1.5">
               Property / Plot Size <span className="text-[#8796A2] font-normal">(optional)</span>
             </label>
             <input
@@ -276,7 +276,7 @@ export const ConsultationForm: React.FC<ConsultationFormProps> = ({
           </div>
 
           <div>
-            <label htmlFor="cf-style" className="block text-xs font-bold text-[#263746] mb-1.5">
+            <label htmlFor="cf-style" className="block text-[15.5px] font-bold text-[#263746] mb-1.5">
               Preferred Design Style
             </label>
             <select
@@ -295,7 +295,7 @@ export const ConsultationForm: React.FC<ConsultationFormProps> = ({
         </div>
 
         <div>
-          <label htmlFor="cf-city" className="block text-xs font-bold text-[#263746] mb-1.5">
+          <label htmlFor="cf-city" className="block text-[15.5px] font-bold text-[#263746] mb-1.5">
             City / Location <span className="text-[#079B91]">*</span>
           </label>
           <input
@@ -309,14 +309,14 @@ export const ConsultationForm: React.FC<ConsultationFormProps> = ({
             className={`${inputBase} ${errors.city ? errorInput : ''}`}
           />
           {errors.city && (
-            <p id="cf-city-err" role="alert" className="mt-1 text-xs text-red-600">
+            <p id="cf-city-err" role="alert" className="mt-1.5 text-[14.5px] text-red-600 font-medium">
               {errors.city}
             </p>
           )}
         </div>
 
         <div>
-          <label htmlFor="cf-desc" className="block text-xs font-bold text-[#263746] mb-1.5">
+          <label htmlFor="cf-desc" className="block text-[15.5px] font-bold text-[#263746] mb-1.5">
             Project Description <span className="text-[#079B91]">*</span>
           </label>
           <textarea
@@ -330,29 +330,29 @@ export const ConsultationForm: React.FC<ConsultationFormProps> = ({
             className={`${inputBase} resize-y ${errors.description ? errorInput : ''}`}
           />
           {errors.description && (
-            <p id="cf-desc-err" role="alert" className="mt-1 text-xs text-red-600">
+            <p id="cf-desc-err" role="alert" className="mt-1.5 text-[14.5px] text-red-600 font-medium">
               {errors.description}
             </p>
           )}
         </div>
 
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2">
-          <p className="text-xs text-[#657582]">
+          <p className="text-[15.5px] text-[#657582]">
             Fields marked <span className="text-[#079B91] font-bold">*</span> are required.
           </p>
           <button
             type="submit"
             disabled={status === 'submitting'}
-            className="btn-teal inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl text-sm font-semibold cursor-pointer disabled:opacity-70"
+            className="btn-teal inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl type-btn font-semibold cursor-pointer disabled:opacity-70"
           >
             {status === 'submitting' ? (
               <>
-                <Loader2 className="w-4 h-4 animate-spin" />
+                <Loader2 className="w-4.5 h-4.5 animate-spin" />
                 <span>Preparing Brief...</span>
               </>
             ) : (
               <>
-                <Send className="w-4 h-4" />
+                <Send className="w-4.5 h-4.5" />
                 <span>{STUDIO_CONFIG.formEndpoint.trim() ? 'Submit Consultation Request' : 'Prepare Inquiry Brief'}</span>
               </>
             )}
@@ -362,7 +362,7 @@ export const ConsultationForm: React.FC<ConsultationFormProps> = ({
         {status === 'error' && feedback && (
           <div
             role="alert"
-            className="flex items-start gap-2.5 rounded-xl bg-red-50 border border-red-200 p-4 text-sm text-red-800"
+            className="flex items-start gap-2.5 rounded-xl bg-red-50 border border-red-200 p-4 text-[15.5px] text-red-800"
           >
             <AlertCircle className="w-5 h-5 shrink-0 mt-0.5 text-red-600" />
             <span>{feedback}</span>
@@ -372,7 +372,7 @@ export const ConsultationForm: React.FC<ConsultationFormProps> = ({
         {status === 'sent' && (
           <div
             role="status"
-            className="flex items-start gap-2.5 rounded-xl bg-[#EFFBF9] border border-[#079B91]/35 p-4 text-sm text-[#087F86]"
+            className="flex items-start gap-2.5 rounded-xl bg-[#EFFBF9] border border-[#079B91]/35 p-4 text-[15.5px] text-[#087F86]"
           >
             <CheckCircle2 className="w-5 h-5 shrink-0 mt-0.5 text-[#079B91]" />
             <span>{feedback}</span>
@@ -384,7 +384,7 @@ export const ConsultationForm: React.FC<ConsultationFormProps> = ({
             role="status"
             className="rounded-2xl bg-[#EFFBF9] border border-[#079B91]/30 p-5 space-y-4"
           >
-            <div className="flex items-start gap-2.5 text-sm text-[#263746]">
+            <div className="flex items-start gap-2.5 text-[16px] text-[#263746]">
               <CheckCircle2 className="w-5 h-5 shrink-0 mt-0.5 text-[#079B91]" />
               <div>
                 <p className="font-bold text-[#087F86]">Requirement Brief Ready</p>
@@ -392,7 +392,7 @@ export const ConsultationForm: React.FC<ConsultationFormProps> = ({
               </div>
             </div>
 
-            <pre className="whitespace-pre-wrap break-words rounded-xl bg-white border border-[#E5ECEF] p-4 text-xs font-mono text-[#263746] max-h-56 overflow-y-auto">
+            <pre className="whitespace-pre-wrap break-words rounded-xl bg-white border border-[#E5ECEF] p-4 text-[14.5px] font-mono text-[#263746] max-h-56 overflow-y-auto">
               {preparedMessage}
             </pre>
 
@@ -402,9 +402,9 @@ export const ConsultationForm: React.FC<ConsultationFormProps> = ({
                   href={whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#1DA851] hover:bg-[#178d44] text-white text-xs sm:text-sm font-semibold transition-colors"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#1DA851] hover:bg-[#178d44] text-white text-[16px] font-semibold transition-colors"
                 >
-                  <MessageCircle className="w-4 h-4" />
+                  <MessageCircle className="w-4.5 h-4.5" />
                   <span>Send on WhatsApp</span>
                 </a>
               )}
@@ -412,18 +412,18 @@ export const ConsultationForm: React.FC<ConsultationFormProps> = ({
               <button
                 type="button"
                 onClick={handleCopy}
-                className="btn-outline-teal inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold cursor-pointer"
+                className="btn-outline-teal inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-[16px] font-semibold cursor-pointer"
               >
-                {copied ? <CheckCircle2 className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
+                {copied ? <CheckCircle2 className="w-4.5 h-4.5" /> : <Copy className="w-4.5 h-4.5" />}
                 <span>{copied ? 'Copied to Clipboard' : 'Copy Summary'}</span>
               </button>
 
               <button
                 type="button"
                 onClick={() => downloadSummaryFile(form, preparedMessage)}
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white border border-[#E5ECEF] text-[#263746] hover:border-[#079B91]/45 text-xs sm:text-sm font-semibold transition-colors cursor-pointer"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white border border-[#E5ECEF] text-[#263746] hover:border-[#079B91]/45 text-[16px] font-semibold transition-colors cursor-pointer"
               >
-                <Download className="w-4 h-4 text-[#079B91]" />
+                <Download className="w-4.5 h-4.5 text-[#079B91]" />
                 <span>Download .txt Brief</span>
               </button>
             </div>

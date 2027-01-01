@@ -24,7 +24,7 @@ export const BottomNav: React.FC = () => {
             to={to}
             end={end}
             className={({ isActive }) =>
-              `relative flex flex-col items-center justify-center gap-1 text-[10.5px] font-semibold tracking-wide transition-colors focus:outline-none focus-visible:bg-[#EFFBF9] ${
+              `relative flex flex-col items-center justify-center gap-1 text-[12px] font-semibold tracking-[0.01em] transition-colors focus:outline-none focus-visible:bg-[#EFFBF9] ${
                 isActive ? 'text-[#079B91]' : 'text-[#657582] hover:text-[#079B91]'
               }`
             }

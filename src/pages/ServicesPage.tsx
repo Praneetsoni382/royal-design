@@ -14,13 +14,13 @@ export function ServicesPage() {
     <div className="bg-white text-[#263746]">
       <section className="py-14 sm:py-20 bg-[#EFFBF9] border-b border-[#E5ECEF]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#079B91] mb-3">
+          <p className="type-eyebrow uppercase text-[#079B91] mb-3">
             What We Do
           </p>
-          <h1 className="font-display text-4xl sm:text-6xl font-bold text-[#263746] leading-[1.08]">
+          <h1 className="type-page-hero font-extrabold text-[#263746]">
             Our <span className="teal-gradient-text">Services</span>
           </h1>
-          <p className="mt-4 text-base text-[#657582] max-w-2xl leading-relaxed">
+          <p className="mt-4 type-lead text-[#657582] max-w-3xl">
             Comprehensive architectural, residential, elevation, floor planning, and interior design services tailored to every plot and vision.
           </p>
         </div>
@@ -45,16 +45,16 @@ export function ServicesPage() {
               </div>
               <div className="p-6 flex-1 flex flex-col justify-between gap-4">
                 <div>
-                  <h2 className="font-display text-2xl font-bold text-[#263746] group-hover:text-[#079B91] transition-colors">
+                  <h2 className="type-card-title font-bold text-[#263746] group-hover:text-[#079B91] transition-colors">
                     {s.title}
                   </h2>
-                  <p className="text-sm text-[#657582] mt-2 line-clamp-2 leading-relaxed">
+                  <p className="text-[16.5px] text-[#657582] mt-2.5 line-clamp-3 leading-relaxed">
                     {s.summary}
                   </p>
                 </div>
-                <span className="inline-flex items-center gap-1.5 text-sm font-bold text-[#079B91]">
+                <span className="inline-flex items-center gap-1.5 text-[16.5px] font-bold text-[#079B91]">
                   <span>Explore service</span>
-                  <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
+                  <ArrowRight className="w-4.5 h-4.5 transition-transform duration-200 group-hover:translate-x-1" />
                 </span>
               </div>
             </Link>

@@ -132,7 +132,7 @@ function Pano({ file, start, label }: { file: string; start: number; label: stri
         }}
       />
       {state !== 'ready' && (
-        <p className="absolute inset-0 flex items-center justify-center pointer-events-none text-white font-medium">
+        <p className="absolute inset-0 flex items-center justify-center pointer-events-none text-white text-[17px] font-semibold">
           {state === 'loading' ? 'Loading view…' : 'This browser cannot show the 360 view.'}
         </p>
       )}
@@ -153,7 +153,7 @@ export function House360() {
     void preloadBatch(AREAS.map((a) => img(`pano-${a.id}`)), 3);
   }, []);
   const tab = (on: boolean) =>
-    `rounded-lg border px-4 py-2 text-sm font-semibold transition-all duration-200 cursor-pointer ${
+    `rounded-lg border px-4 py-2.5 text-[15.5px] sm:text-[16px] font-semibold transition-all duration-200 cursor-pointer ${
       on
         ? 'bg-[#079B91] border-[#079B91] text-white shadow-[0_6px_14px_rgba(7,155,145,0.22)]'
         : 'bg-white border-[#E5ECEF] text-[#263746] hover:border-[#079B91]/50 hover:text-[#079B91]'
@@ -162,13 +162,13 @@ export function House360() {
   return (
     <section id="view360" className="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
       <div className="mb-6">
-        <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#079B91] mb-2">
+        <p className="type-eyebrow uppercase text-[#079B91] mb-2">
           Interactive 360° Walkthrough
         </p>
-        <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-[#263746]">
+        <h2 className="type-section font-bold text-[#263746]">
           {area ? area.name : 'Explore the apartment'}
         </h2>
-        <p className="text-sm sm:text-base text-[#657582] mt-2">
+        <p className="type-body text-[#657582] mt-2">
           {area ? 'Move your pointer or finger to look around in 360°.' : 'Select any room hotspot or tab below to step inside.'}
         </p>
       </div>
@@ -213,7 +213,7 @@ export function House360() {
                 aria-label={`Enter ${a.name}`}
                 onClick={() => setArea(a)}
                 style={{ left: `${a.spot[0]}%`, top: `${a.spot[1]}%` }}
-                className="absolute -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#079B91] hover:bg-[#087F86] border-2 border-white text-white w-5 h-5 sm:w-auto sm:h-auto sm:px-3.5 sm:py-1.5 text-xs font-bold shadow-lg transition-transform hover:scale-105 cursor-pointer"
+                className="absolute -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#079B91] hover:bg-[#087F86] border-2 border-white text-white w-5 h-5 sm:w-auto sm:h-auto sm:px-4 sm:py-1.5 text-[14.5px] font-bold shadow-lg transition-transform hover:scale-105 cursor-pointer"
               >
                 <span className="hidden sm:inline">{a.name}</span>
               </button>
@@ -221,7 +221,7 @@ export function House360() {
           </div>
         )}
       </div>
-      <p className="text-xs mt-3 text-[#657582]">Concept visuals, AI-generated.</p>
+      <p className="text-[15px] mt-3 text-[#657582]">Concept visuals, AI-generated.</p>
     </section>
   );
 }
