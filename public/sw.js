@@ -1,12 +1,15 @@
-const SHELL_CACHE = 'rhd-shell-v3';
-const IMAGE_CACHE = 'rhd-images-v3';
-const RUNTIME_CACHE = 'rhd-runtime-v3';
+const SHELL_CACHE = 'rhd-shell-v4';
+const IMAGE_CACHE = 'rhd-images-v4';
+const RUNTIME_CACHE = 'rhd-runtime-v4';
 
 const VALID_CACHES = [SHELL_CACHE, IMAGE_CACHE, RUNTIME_CACHE];
 
 const PRECACHE_SHELL = [
   '/',
   '/offline.html',
+  '/assets/royal-house-icon.png',
+  '/assets/royal-house-logo-white.png',
+  '/assets/royal-house-logo-teal.png',
   '/favicon.svg',
   '/favicon.ico',
   '/favicon-32x32.png',

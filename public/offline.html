@@ -42,16 +42,15 @@
         box-shadow: 0 20px 50px rgba(7, 155, 145, 0.12);
       }
       .mark {
-        width: 68px;
-        height: 68px;
+        width: 72px;
+        height: 72px;
         margin: 0 auto 20px;
-        background: linear-gradient(135deg, var(--teal), var(--teal-dark));
-        border-radius: 18px;
-        padding: 12px;
+        display: block;
+        object-fit: contain;
       }
       h1 {
-        font-family: 'Sora', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-        font-weight: 700;
+        font-family: 'Plus Jakarta Sans', 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-weight: 800;
         color: var(--ink);
         font-size: clamp(26px, 4vw, 34px);
         line-height: 1.18;
@@ -78,12 +77,7 @@
   </head>
   <body>
     <main class="card">
-      <svg class="mark" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <polygon points="60,14 68,22 60,30 52,22" fill="#FFFFFF" />
-        <path d="M16 95 L60 23 L104 95 Z" stroke="#FFFFFF" stroke-width="7.5" stroke-linejoin="miter" />
-        <path d="M37 95 L60 55 L83 95" stroke="#FFFFFF" stroke-width="4.8" stroke-linejoin="miter" />
-        <line x1="60" y1="56" x2="60" y2="95" stroke="#FFFFFF" stroke-width="4.8" />
-      </svg>
+      <img class="mark" src="/assets/royal-house-icon.png" alt="Royal House Design" width="72" height="72" />
       <h1>You Are Currently Offline</h1>
       <p>
         Royal House Design could not reach the network. Previously visited pages remain available
